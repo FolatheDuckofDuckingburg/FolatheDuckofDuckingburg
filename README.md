@@ -1,276 +1,268 @@
-# Folarera Kassim
 
-### Independent Researcher | Computational Neuroscience · Neural Engineering · Theoretical Physics
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Scientific_Computing-4B8BBE?style=for-the-badge" alt="Scientific Computing" />
-  <img src="https://img.shields.io/badge/Neuroscience-6A5ACD?style=for-the-badge" alt="Neuroscience" />
-</p>
+# Hi, I'm Folarera 👋
 
-I work at the intersection of neuroscience, mathematics, physics, computation, and intelligent systems.
+**Student Researcher | Computational Neuroscience · Cognitive Neuroscience · Neural Engineering · Mathematical Physics**
 
-My interests include computational models of neural systems, temporal credit assignment, brain–computer interfaces, numerical simulation, causal set theory, string theory, and educational AI.
+I’m interested in understanding how complex systems work — from the mathematical structures underlying physical theories to the computational mechanisms through which the brain learns, remembers, perceives, and makes decisions.
 
-I build scientific software, investigate research questions, and develop computational methods with an emphasis on reproducibility, explicit assumptions, and testable results.
+My work and independent projects explore computational neuroscience, cognitive neuroscience, neural engineering, scientific computing, mathematical modelling, and reproducible research. I’m particularly interested in connecting mathematical theory with computational models and empirical investigation.
 
-📍 Lagos, Nigeria / South Carolina, USA · She/her
-
-[GitHub](https://github.com/FolatheDuckofDuckingburg) · [ORCID](https://orcid.org/0009-0007-2148-5675) · [Email](mailto:folarera.kassim@gmail.com)
+I build research software, investigate scientific questions, and develop tools for learning and scientific exploration.
 
 ---
 
-## Research at a Glance
+## Research interests
 
-| Project | Area | Focus |
-|---|---|---|
-| ⚡ NFOT | Computational Neuroscience | Feedback timing and temporal credit assignment |
-| 🧠 AXIOM | Scientific Programming | A programming language for computational neuroscience |
-| 🔬 RADIANT | AI Evaluation | Reasoning and evidence evaluation in AI tutoring |
-| 🤖 Noggimigo | Educational AI | Local-model-assisted Socratic tutoring |
-| 🌊 Cavity-Flow-Lab | Computational Physics | Numerical Navier–Stokes simulation |
-| 🕸️ Graphify | Software Engineering | AST-based code analysis and knowledge graphs |
+My interests span several interconnected areas:
 
----
+- **Computational neuroscience:** neural dynamics, neural computation, computational models of brain function, and learning systems.
+- **Cognitive neuroscience:** the neural implementation of cognition, learning and memory, attention, executive function, perception, decision-making, and brain–behaviour relationships.
+- **Neural engineering:** brain–computer interfaces, neural feedback systems, and closed-loop learning.
+- **Mathematical neuroscience:** dynamical systems, mathematical descriptions of neural activity, and theoretical models of learning.
+- **Mathematical physics:** foundations of physics, causal set theory, discrete spacetime, and mathematical structures in physical theories.
+- **Scientific computing and scientific machine learning:** numerical methods, simulation, computational experimentation, and machine-learning-assisted scientific investigation.
+- **Reproducibility and computational methodology:** provenance, validation, uncertainty, falsifiability, and reliable scientific software.
+- **Computational creativity:** computational approaches to creative processes and generative systems.
 
-## ⚡ Neural Feedback Optimization Theory (NFOT)
-
-**Research areas:** Computational Neuroscience · Brain–Computer Interfaces · Closed-Loop Learning
-
-NFOT investigates how feedback timing relates to performance in closed-loop neural and learning systems.
-
-A central concept is the **Write-Back Gap**: the time interval between the initial stimulus onset and the completion of feedback.
-
-It is operationally measured using two timestamps:
-
-- **Stimulus onset:** the first recorded onset of a stimulus.
-- **Feedback completion:** the rising edge of `DisplayResults`, marking the completion of the feedback event.
-
-The research explores connections between temporal credit assignment, eligibility traces, neuromodulatory timing, and feedback-dependent learning.
-
-### Research development
-
-- Operationalization of the Write-Back Gap.
-- Analysis of public bigP3BCI data.
-- Participant-level statistical analysis.
-- Leave-one-subject-out evaluation.
-- Investigation of temporal variability as a potential predictive feature.
-- Provenance and reproducibility auditing.
-
-### Research status
-
-The v5 analysis produced preliminary observational findings. The current **v6** research iteration focuses on provenance, methodological scrutiny, and strengthening the evidential foundation.
-
-A major experimental direction is the **Paired Temporal Stability Protocol (PTSP)**.
-
-PTSP investigates feedback-delay distributions with matched means but different levels of variability. Its purpose is to test whether temporal variability contributes information beyond average feedback timing.
-
-The experiment does not assume that lower variability is inherently beneficial. That relationship remains a question to investigate.
-
-**Current priorities:**
-
-- Establish reproducibility.
-- Audit data provenance and analytical decisions.
-- Test falsifiable predictions.
-- Distinguish exploratory observations from confirmatory evidence.
-- Develop controlled experimental validation.
-
-**Research links:**
-
-- [NFOT Research Repository](https://github.com/Noggin-Labs/Neural-Feedback-Optimization-Theory)
-- [Historical Preprint — Zenodo](https://zenodo.org/records/23140358)
+I’m especially interested in research that connects mathematical descriptions, computational models, and meaningful scientific questions.
 
 ---
 
-## 🧠 AXIOM — Computational Neuroscience Programming Language
+## Selected research and engineering projects
 
-**Python · C++ · Scientific Computing · Domain-Specific Languages**
+### 1. Neural Feedback Optimization Theory (NFOT)
 
-AXIOM is a scientific programming language project designed to make computational neuroscience models explicit, readable, and reproducible.
+**Repository:** [Noggin-Labs/Neural-Feedback-Optimization-Theory](https://github.com/Noggin-Labs/Neural-Feedback-Optimization-Theory)
 
-The project explores a Python-powered language with dedicated syntax for describing neural models, simulation parameters, stimuli, and recorded outputs.
+NFOT investigates the relationship between feedback timing and performance in closed-loop neural and learning systems.
 
-### Implemented foundations
+A central quantity is the **Write-Back Gap**:
 
-- `.ax` domain-specific language.
-- Interpreter and command-line interface.
-- Leaky Integrate-and-Fire neuron simulation.
-- Forward Euler, RK2, and RK4 numerical integration.
-- Unit-aware quantities.
-- Stimulus and recording abstractions.
-- CSV output.
-- Automated tests and executable examples.
+[
+L=t\_{fb}-t_0
+]
 
-### Development direction
+where (t_0) represents the first stimulus onset and (t\_{fb}) represents the onset of the corresponding feedback display.
 
-- Numerical correctness and solver validation.
-- Expanded neuron-model support.
-- Python and C++ implementation work.
-- Scientific workflow interoperability.
-- Improved simulation abstractions and documentation.
+The research explores whether feedback timing may be associated with differences in learning and performance, while examining the methodological requirements for interpreting those relationships.
+
+**Research status:**
+
+- Version 6 has been submitted to *Computational Brain & Behavior* and is currently with the editor.
+- Version 7 is a subsequent research iteration, not the submitted manuscript.
+- Earlier analyses are treated as reported findings requiring appropriate provenance checks and independent validation.
+
+Related directions include source-level data auditing, model specification, falsification criteria, and prospective experimental design.
+
+### 2. VampireBCI
+
+**Repository:** [FolatheDuckofDuckingburg/VampireBCI](https://github.com/FolatheDuckofDuckingburg/VampireBCI)
+
+A Python-based research pipeline for extracting trial-level feedback timing and target-selection information from BCI recordings.
+
+The project emphasizes:
+
+- Explicit event provenance.
+- Trial-level timing extraction.
+- Target-selection and correctness information.
+- Conservative handling of ambiguous records.
+- Validation through automated software tests.
+
+The aim is to make relevant experimental data easier to inspect and analyze without silently inferring missing information.
+
+### 3. AXIOM
 
 **Repository:** [AXIOM-Neuro/AXIOM](https://github.com/AXIOM-Neuro/AXIOM)
 
----
+AXIOM is a domain-specific language and computational environment for computational neuroscience.
 
-## 🔬 RADIANT — Reasoning and Evidence Evaluation
+Its developing capabilities include:
 
-**Artificial Intelligence · Educational Technology · Evaluation**
+- A custom `.ax` language.
+- Lexer, parser, and interpreter.
+- Current-driven leaky integrate-and-fire neuron models.
+- Unit-aware quantities.
+- Numerical integration methods.
+- Stimulus generation and recording.
+- Python interfaces and an optional C++ numerical backend.
 
-RADIANT explores the evaluation of reasoning and evidence in AI-powered tutoring systems.
+The longer-term goal is to develop a useful environment for expressing and experimenting with computational neuroscience models.
 
-The central research interest is moving beyond answer accuracy toward examining whether a tutoring system can provide justified, evidence-supported reasoning.
+### 4. RADIANT
 
-### Research directions
+**Repository:** [Noggin-Labs/RADIANT](https://github.com/Noggin-Labs/RADIANT)
 
-- Reasoning quality evaluation.
+An exploration of AI tutor evaluation, focusing on the quality and reliability of generated explanations.
+
+Research directions include:
+
 - Evidence-grounded explanations.
 - Answer verification.
-- Assessment of tutoring responses.
+- Reasoning evaluation.
 - Reliability and consistency.
-- Evaluation frameworks for educational AI.
+- Structured assessment of educational responses.
 
-The broader objective is to investigate how intelligent tutoring systems can be evaluated for more than their ability to produce plausible answers.
+The project is concerned with evaluating whether an AI tutor's explanations are supported, rather than simply whether they sound convincing.
 
-**Meet our lab rat, Noggin:** [Noggin-Labs](https://github.com/Noggin-Labs)
-
----
-
-## 🤖 Noggimigo — Socratic Tutoring Engine
-
-**Python · Local Language Models · Educational AI**
-
-Noggimigo is an open-source tutoring-engine project exploring reasoning-oriented educational software.
-
-Its architecture combines deterministic verification with optional language-model assistance.
-
-### Current development
-
-- Local Hugging Face model integration.
-- Structured tutoring interactions.
-- Deterministic answer verification.
-- Optional language-model-generated explanations.
-- Socratic tutoring.
-- Learner accessibility and accommodation considerations.
-
-The system explores how software can guide learners through problems without making language-model-generated answers the authority on correctness.
+### 5. Noggimigo
 
 **Repository:** [Noggin-Labs/Noggimigo](https://github.com/Noggin-Labs/Noggimigo)
 
----
+An experimental Socratic tutoring engine designed around structured teaching, deterministic verification, and adaptable explanations.
 
-## 🌊 Cavity-Flow-Lab — Computational Fluid Dynamics
+Current development includes:
 
-**Python · NumPy · Numerical PDEs · Computational Physics**
+- Structured lesson progression.
+- Deterministic answer verification.
+- Misconception-aware feedback.
+- Progressive hints.
+- Configurable teaching preferences.
+- Optional local language-model integration.
+- Exploratory learner-modelling approaches.
 
-Cavity-Flow-Lab is a numerical solver for the two-dimensional incompressible Navier–Stokes equations, using the lid-driven cavity problem.
+The central design principle is that language models may assist with explanations, but authoritative answer verification should remain grounded in deterministic checks wherever possible.
 
-### Numerical methods
+### 6. Cavity-Flow-Lab
 
-- MAC staggered-grid discretization.
-- Projection method.
-- Backward-Euler diffusion treatment.
-- Grid refinement.
-- Comparison against Ghia et al. reference profiles.
+**Repository:** [FolatheDuckofDuckingburg/Cavity-Flow-Lab](https://github.com/FolatheDuckofDuckingburg/Cavity-Flow-Lab)
 
-### Reported numerical results
+A numerical computing project exploring the two-dimensional incompressible Navier–Stokes equations through the lid-driven cavity problem.
 
-| Grid | u RMSE | v RMSE |
-|---|---:|---:|
-| 32 × 32 | 0.01122 | 0.00862 |
-| 64 × 64 | 0.00545 | 0.00339 |
+The implementation explores:
 
-The reduction in reported errors with grid refinement provides an initial numerical validation result. Further systematic convergence and physical-consistency checks remain important.
+- Staggered-grid velocity representations.
+- Pressure correction and projection.
+- Numerical advection and diffusion.
+- Adaptive timestep selection.
+- Divergence diagnostics.
+- Grid studies and benchmark tooling.
 
-**Repository:** [Cavity-Flow-Lab](https://github.com/FolatheDuckofDuckingburg/Cavity-Flow-Lab)
+The project is an opportunity to investigate numerical methods, simulation design, and the practical challenges of computational fluid dynamics.
 
----
+### 7. Assumption Stress Testing (AST)
 
-## 🕸️ Graphify — Open-Source Software Engineering
+**Repository:** [FolatheDuckofDuckingburg/assumption-stress-testing](https://github.com/FolatheDuckofDuckingburg/assumption-stress-testing)
 
-**Python · TypeScript · AST Analysis · Knowledge Graphs**
+A computational exploration of how assumptions affect the recovery of underlying structures from synthetic observations.
 
-Contributing to Graphify, an open-source project for AI-assisted codebase exploration.
+The project investigates:
 
-My interests in this area include extracting meaningful programming-language relationships, resolving syntax variations, and preventing false connections in generated code graphs.
+- Synthetic graph generation.
+- Statistical dependence and mutual information.
+- Pairwise graph inference.
+- Precision, recall, and F1 evaluation.
+- Repeated-seed experimentation.
+- Formalization of selected mathematical propositions in Lean 4.
 
-Selected contributions include Ruby mixin-resolution improvements and TypeScript `this.field` inference improvements.
+AST is exploratory. Its synthetic experiments investigate the behaviour of a particular inference setup; they do not establish new physical theories or demonstrate that existing physical theories are incorrect.
 
-**Selected links:**
+### 8. Graphify contributions and evaluation
 
-- [Graphify Repository](https://github.com/Graphify-Labs/graphify)
-- [Release v0.9.32](https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.32)
-- [Release v0.9.92](https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.92)
+**Repository fork:** [FolatheDuckofDuckingburg/graphify](https://github.com/FolatheDuckofDuckingburg/graphify)
 
----
+Work in the Graphify ecosystem has involved exploring code-graph construction and semantic relationships in software.
 
-## ⚛️ Mathematical Physics
+Areas of interest include:
 
-**Causal Set Theory · String Theory · Numerical Methods · Theoretical Physics**
+- Ruby mixin resolution.
+- TypeScript property and `this.field` inference.
+- AST-based code analysis.
+- Semantic graph accuracy.
+- Comparative evaluation of coding-agent workflows.
 
-Exploring mathematical approaches to fundamental questions in physics, with particular interests in discrete spacetime, causal set theory, and string theory.
+I’m also interested in designing controlled benchmarks to investigate when code-graph context improves software-engineering tasks.
 
-### Current interests
+### 9. Noggin
 
-- Discrete causal structures.
-- Mathematical foundations of spacetime.
-- Phase transitions in three-dimensional causal set models.
-- Computational approaches to theoretical models.
-- Numerical investigation of discrete systems.
-- Mathematical structures underlying physical theories.
+**Repository:** [Noggin-Labs/Noggin](https://github.com/Noggin-Labs/Noggin)
 
-This remains an exploratory research direction grounded in studying existing literature and identifying tractable mathematical and computational questions.
+An educational technology project exploring adaptive and accessible learning experiences.
 
----
+Its broader direction includes interactive lessons, learner-facing tools, tutoring support, and flexible learning experiences.
 
-## Technical Interests & Tools
+Accessibility considerations include predictable navigation, flexible pacing, alternative explanations, and configurable presentation.
 
-**Programming Languages**
+[Visit Noggin](https://noggin-gbdy.onrender.com/)
 
-`Python` · `C++` · `JavaScript` · `TypeScript` · `LaTeX`
+### 10. PenPal
 
-**Scientific Computing**
+**Repository:** [Noggin-Labs/PenPal](https://github.com/Noggin-Labs/PenPal)
 
-`NumPy` · `SciPy` · `pandas` · `Matplotlib` · `Jupyter` · `Google Colab`
+An exploration of accessible, social-first language learning.
 
-**Neuroscience**
+The project considers how language-learning tools can accommodate different reading and communication preferences through customizable text presentation, phonetic support, and multisensory learning resources.
 
-`MNE-Python` · `BIDS` · `EDF` · `P300 BCI` · `PhysioNet`
+### 11. Math Lab
 
-**AI & Machine Learning**
+**Repository:** [Math-Lab-official/math-lab](https://github.com/Math-Lab-official/math-lab)
 
-`Hugging Face` · `PyTorch` · `Local Language Models` · `Model Evaluation`
+A developing collaborative mathematics initiative created by Emily Bu (**[@mathlabofficial\_](https://www.instagram.com/mathlabofficial_/))&#x20;**&#x66;ocused on mathematical investigations, problem-solving, and proof.
 
-**Development**
-
-`Git` · `GitHub` · `VS Code` · `pytest` · `Node.js` · `Next.js`
-
----
-
-## Noggin-Labs
-
-**Independent Research & Development**
-
-Noggin-Labs is an independent research and software-development initiative focused on:
-
-- Computational neuroscience.
-- Neural feedback and closed-loop systems.
-- Brain–computer interfaces.
-- Scientific programming.
-- Adaptive educational technology.
-- Reproducible computational research.
-
-[Explore Noggin-Labs](https://github.com/Noggin-Labs)
+Its direction includes local mathematical communities, shared investigations, learning resources, and opportunities to explore mathematics collaboratively.
 
 ---
 
-<p align="center">
-  <a href="https://github.com/FolatheDuckofDuckingburg">
-    <img src="https://img.shields.io/badge/GitHub-FolatheDuckofDuckingburg-181717?style=for-the-badge&logo=github" alt="GitHub profile" />
-  </a>
-  <a href="https://orcid.org/0009-0007-2148-5675">
-    <img src="https://img.shields.io/badge/ORCID-0009--0007--2148--5675-A6CE39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID profile" />
-  </a>
-</p>
+## Long-term research vision:&#x20;
+
+### Neural Computation and Cognition Lab
+
+The **Neural Computation and Cognition Lab (NCCL)** is my long-term vision for a research environment connecting mathematical, computational, cognitive, and engineering approaches to understanding the nervous system.
+
+Its envisioned research programmes include:
+
+1. **Computational Neuroscience** — modelling neural systems, neural dynamics, and information processing.
+2. **Cognitive Neuroscience** — investigating the neural mechanisms underlying learning, memory, attention, perception, and decision-making.
+3. **Neural Engineering** — developing computational and engineering approaches to interacting with neural systems.
+4. **Brain–Computer Interfaces** — studying closed-loop interaction, neural feedback, and adaptive systems.
+5. **Mathematical Neuroscience** — developing mathematical descriptions of neural and cognitive phenomena.
+6. **Scientific Machine Learning** — investigating machine-learning methods for scientific modelling, analysis, and discovery.
+
+The broader ambition is to bring mathematical theory, computational experimentation, empirical research, and reproducible scientific software into one research environment.
+
+---
+
+## Technical interests and tools
+
+**Programming:** Python, TypeScript, JavaScript, Ruby, C++, Lean 4
+
+**Scientific computing:** NumPy, SciPy, numerical simulation, statistical analysis, computational modelling
+
+**Neuroscience and research:** computational neuroscience, BCI data analysis, neural modelling, experimental methodology, reproducibility, cognitive neuroscience
+
+**Machine learning:** Hugging Face, local language models, model evaluation, scientific machine learning
+
+**Development:** Git, GitHub, VS Code, Linux environments, automated testing, CI
+
+**Mathematics:** algebra, calculus, linear algebra, differential equations, probability, statistics, mathematical modelling
+
+---
+
+## Research philosophy
+
+I value careful scientific reasoning over impressive-sounding claims.
+
+My approach emphasizes:
+
+- Reproducibility and transparent methodology.
+- Clear separation between observations, interpretations, and hypotheses.
+- Explicit documentation of data provenance.
+- Appropriate uncertainty and limitations.
+- Falsifiable research questions.
+- Computational tools that can be inspected and tested.
+- Mathematical clarity and empirical accountability.
+
+A working implementation is not automatically a validated scientific result, and a promising hypothesis is not an established mechanism.
+
+---
+
+## Find me elsewhere
+
+- **GitHub:** [@FolatheDuckofDuckingburg](https://github.com/FolatheDuckofDuckingburg)
+- **Research organization:** [Noggin Labs](https://github.com/Noggin-Labs)
+- **ORCID:** [0009-0007-2148-5675](https://orcid.org/0009-0007-2148-5675)
+
+---
+
+*Exploring the mathematics of complex systems, the computational foundations of cognition, and the engineering of intelligent tools.*
+
