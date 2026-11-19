@@ -1,5 +1,3 @@
-
-
 # Hi, I'm Folarera 👋
 
 **Student Researcher | Computational Neuroscience · Cognitive Neuroscience · Neural Engineering · Mathematical Physics**
@@ -39,11 +37,9 @@ NFOT investigates the relationship between feedback timing and performance in cl
 
 A central quantity is the **Write-Back Gap**:
 
-[
-L=t\_{fb}-t_0
-]
+**L = t₍fb₎ − t₀**
 
-where (t_0) represents the first stimulus onset and (t\_{fb}) represents the onset of the corresponding feedback display.
+where t₀ represents the first stimulus onset and t₍fb₎ represents the onset of the corresponding feedback display.
 
 The research explores whether feedback timing may be associated with differences in learning and performance, while examining the methodological requirements for interpreting those relationships.
 
