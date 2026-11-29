@@ -1,236 +1,205 @@
 # Hi, I'm Folarera 👋
 
-**Student Researcher | Computational Neuroscience · Cognitive Neuroscience · Neural Engineering · Mathematical Physics**
+**Student Researcher | Computational Neuroscience · Cognitive Neuroscience · Neural Engineering · Theoretical Physics · Machine Learning**
 
-I’m interested in understanding how complex systems work — from the mathematical structures underlying physical theories to the computational mechanisms through which the brain learns, remembers, perceives, and makes decisions.
+I’m interested in understanding how the brain learns, remembers, perceives, and makes decisions—and in building computational systems informed by those processes.
 
-My work and independent projects explore computational neuroscience, cognitive neuroscience, neural engineering, scientific computing, mathematical modelling, and reproducible research. I’m particularly interested in connecting mathematical theory with computational models and empirical investigation.
+My work spans computational and cognitive neuroscience, brain–computer interfaces, neural feedback, memory modelling, brain-inspired intelligent systems, and scientific machine learning. I also pursue theoretical physics through independent work on the assumptions and mathematical foundations of physical theories.
 
-I build research software, investigate scientific questions, and develop tools for learning and scientific exploration.
+I build research software, design computational experiments, and investigate scientific questions. I aim to keep the distinction clear between an implemented system, an exploratory result, a proposed experiment, and an independently supported scientific conclusion.
 
 ---
 
 ## Research interests
 
-My interests span several interconnected areas:
-
-- **Computational neuroscience:** neural dynamics, neural computation, computational models of brain function, and learning systems.
-- **Cognitive neuroscience:** the neural implementation of cognition, learning and memory, attention, executive function, perception, decision-making, and brain–behaviour relationships.
-- **Neural engineering:** brain–computer interfaces, neural feedback systems, and closed-loop learning.
-- **Mathematical neuroscience:** dynamical systems, mathematical descriptions of neural activity, and theoretical models of learning.
-- **Mathematical physics:** foundations of physics, causal set theory, discrete spacetime, and mathematical structures in physical theories.
-- **Scientific computing and scientific machine learning:** numerical methods, simulation, computational experimentation, and machine-learning-assisted scientific investigation.
-- **Reproducibility and computational methodology:** provenance, validation, uncertainty, falsifiability, and reliable scientific software.
-- **Computational creativity:** computational approaches to creative processes and generative systems.
-
-I’m especially interested in research that connects mathematical descriptions, computational models, and meaningful scientific questions.
+- **Computational neuroscience:** neural computation, neural dynamics, models of learning and memory, and computational accounts of brain function.
+- **Cognitive neuroscience:** learning, episodic memory, attention, perception, decision-making, and the neural basis of cognition.
+- **Neural engineering and BCIs:** neural-signal analysis, brain–computer interfaces, feedback timing, and closed-loop systems.
+- **Memory and learning systems:** hippocampal-inspired models, pattern separation, pattern completion, retrieval, and temporal credit assignment.
+- **Brain-inspired intelligent systems:** computational architectures informed by mechanisms of biological cognition, adaptive systems, and learner modelling.
+- **Machine learning and scientific AI:** model evaluation, reasoning assessment, local language models, and machine-learning methods for scientific investigation.
+- **Theoretical physics:** general relativity, causal set theory, quantum gravity, and the mathematical foundations of physical theories.
+- **Research methodology:** reproducibility, data provenance, validation, uncertainty, falsifiability, and reliable scientific software.
 
 ---
 
-## Selected research and engineering projects
+## Selected research projects
 
 ### 1. Neural Feedback Optimization Theory (NFOT)
 
-**Repository:** [Noggin-Labs/Neural-Feedback-Optimization-Theory](https://github.com/Noggin-Labs/Neural-Feedback-Optimization-Theory)
+**Repository:** [NCCL-Research/Neural-Feedback-Optimization-Theory](https://github.com/NCCL-Research/Neural-Feedback-Optimization-Theory)
 
-NFOT investigates the relationship between feedback timing and performance in closed-loop neural and learning systems.
+NFOT is a research programme investigating whether trial-level feedback timing and its distribution contain information about performance in closed-loop learning systems.
 
-A central quantity is the **Write-Back Gap**:
+A central operational variable is the **Write-Back Gap**:
 
-**L = t₍fb₎ − t₀**
+\[
+L = t_{\mathrm{fb}} - t_0
+\]
 
-where t₀ represents the first stimulus onset and t₍fb₎ represents the onset of the corresponding feedback display.
+In the historical BCI analysis, \(t_0\) is the first verified `StimulusBegin` rising edge in Phase 2, and \(t_{\mathrm{fb}}\) is the corresponding `DisplayResult` software event marker in Phase 3. This is a software-recorded event interval—not a measurement of physical display onset, neural processing time, or a biological eligibility trace.
 
-The research explores whether feedback timing may be associated with differences in learning and performance, while examining the methodological requirements for interpreting those relationships.
+**Current direction:**
+- Reconstruct and audit the provenance of historical event-level data.
+- Refine operational definitions, analysis specifications, and falsification criteria.
+- Develop an instrumented prospective experiment comparing feedback-timing conditions while controlling their mean.
+- Separate implementation checks, observational associations, prospective causal evidence, and proposed mechanisms.
 
-**Research status:**
-
-- Version 6 has been submitted to *Computational Brain & Behavior* and is currently with the editor.
-- Version 7 is a subsequent research iteration, not the submitted manuscript.
-- Earlier analyses are treated as reported findings requiring appropriate provenance checks and independent validation.
-
-Related directions include source-level data auditing, model specification, falsification criteria, and prospective experimental design.
+**Publication status:** A version 6 manuscript was submitted to *Computational Brain & Behavior* and the submission was rejected. The research programme continues; no causal effect or biological mechanism is claimed as established.
 
 ### 2. VampireBCI
 
 **Repository:** [FolatheDuckofDuckingburg/VampireBCI](https://github.com/FolatheDuckofDuckingburg/VampireBCI)
 
-A Python-based research pipeline for extracting trial-level feedback timing and target-selection information from BCI recordings.
+A conservative Python pipeline for extracting trial-level feedback-timing and target-selection information from bigP3BCI-format EDF recordings.
 
-The project emphasizes:
+The maintained implementation emphasizes:
+- Explicit event and file provenance.
+- Trial-level event pairing and timing extraction.
+- Conservative target and correctness reconstruction.
+- Fail-closed handling of ambiguous or incomplete event streams.
+- Automated tests for software behaviour.
 
-- Explicit event provenance.
-- Trial-level timing extraction.
-- Target-selection and correctness information.
-- Conservative handling of ambiguous records.
-- Validation through automated software tests.
+The tests establish properties of the extraction implementation; they do not independently validate the scientific interpretation of the source dataset.
 
-The aim is to make relevant experimental data easier to inspect and analyze without silently inferring missing information.
+### 3. The Memory Machine
 
-### 3. AXIOM
+**Repository:** [NCCL-Research/The-Memory-Machine](https://github.com/NCCL-Research/The-Memory-Machine)
 
-**Repository:** [AXIOM-Neuro/AXIOM](https://github.com/AXIOM-Neuro/AXIOM)
+A cognitive-science and computational-neuroscience project exploring episodic memory through a hybrid cognitive and computational model inspired by hippocampal memory mechanisms.
 
-AXIOM is a domain-specific language and computational environment for computational neuroscience.
+The research focuses on:
+- Pattern separation and representations of overlapping experiences.
+- Pattern completion and retrieval from incomplete cues.
+- Episodic retrieval under interference.
+- Representational information preservation, robustness, and capacity.
 
-Its developing capabilities include:
-
-- A custom `.ax` language.
-- Lexer, parser, and interpreter.
-- Current-driven leaky integrate-and-fire neuron models.
-- Unit-aware quantities.
-- Numerical integration methods.
-- Stimulus generation and recording.
-- Python interfaces and an optional C++ numerical backend.
-
-The longer-term goal is to develop a useful environment for expressing and experimenting with computational neuroscience models.
+**Current status:** MM-01 has an implemented computational runner, encoder baselines, reproducibility checks, and automated tests. The protocol remains preliminary; the full experiment has not been run. MM-02 and biological validation have not been completed. The model is an experimental computational framework, not a claim of biological equivalence.
 
 ### 4. RADIANT
 
-**Repository:** [Noggin-Labs/RADIANT](https://github.com/Noggin-Labs/RADIANT)
+**Repository:** [NCCL-Research/RADIANT](https://github.com/NCCL-Research/RADIANT)
 
-An exploration of AI tutor evaluation, focusing on the quality and reliability of generated explanations.
+**RADIANT (Reasoning Analysis and Diagnostic Investigation for Advanced Neural-informed Tutoring)** investigates whether AI tutors can diagnose mathematical reasoning from students’ intermediate work rather than relying only on final answers.
 
-Research directions include:
+The evaluation framework is being developed around:
+- Diagnosis accuracy against protocol-defined reference labels.
+- Sensitivity to controlled changes in relevant evidence.
+- Consistency across paraphrases that preserve the underlying reasoning.
+- Abstention, coverage, and selective accuracy.
+- Evidence attribution and feedback quality, evaluated separately from label correctness.
 
-- Evidence-grounded explanations.
-- Answer verification.
-- Reasoning evaluation.
-- Reliability and consistency.
-- Structured assessment of educational responses.
-
-The project is concerned with evaluating whether an AI tutor's explanations are supported, rather than simply whether they sound convincing.
+Typed research records, baseline metrics, pair-aware evaluation utilities, and validated JSONL data structures are implemented. The benchmark casebook, finalized protocol, model evaluation, and confirmatory results are not yet complete. No diagnostic-performance results are claimed.
 
 ### 5. Noggimigo
 
-**Repository:** [Noggin-Labs/Noggimigo](https://github.com/Noggin-Labs/Noggimigo)
+**Repository:** [NCCL-Research/noggimigo](https://github.com/NCCL-Research/noggimigo)
 
-An experimental Socratic tutoring engine designed around structured teaching, deterministic verification, and adaptable explanations.
+An open-source, locally runnable Socratic AI tutoring engine. Noggimigo is a tutoring system—not a language model.
 
-Current development includes:
+Its deterministic core handles lesson progression, answer verification, hints, session state, and structured feedback. Optional local language models can help generate teaching messages, but they do not decide whether an answer is correct or whether a learner advances.
 
-- Structured lesson progression.
-- Deterministic answer verification.
-- Misconception-aware feedback.
-- Progressive hints.
-- Configurable teaching preferences.
-- Optional local language-model integration.
-- Exploratory learner-modelling approaches.
+Current components include:
+- Reusable tutoring sessions and explicit curriculum definitions.
+- Exact fraction, decimal, and text answer verification.
+- Misconception-aware feedback and progressive hints.
+- Configurable teaching preferences and bounded session history.
+- Exploratory learner-modelling baselines, including Bayesian Knowledge Tracing estimates.
+- Evaluation metrics such as Brier score, expected calibration error, and monotonicity.
+- Optional local Hugging Face Transformers and Ollama integration.
 
-The central design principle is that language models may assist with explanations, but authoritative answer verification should remain grounded in deterministic checks wherever possible.
+The learner-modelling and evaluation components are developing baselines, not validated measures of an individual learner’s abilities.
 
-### 6. Cavity-Flow-Lab
-
-**Repository:** [FolatheDuckofDuckingburg/Cavity-Flow-Lab](https://github.com/FolatheDuckofDuckingburg/Cavity-Flow-Lab)
-
-A numerical computing project exploring the two-dimensional incompressible Navier–Stokes equations through the lid-driven cavity problem.
-
-The implementation explores:
-
-- Staggered-grid velocity representations.
-- Pressure correction and projection.
-- Numerical advection and diffusion.
-- Adaptive timestep selection.
-- Divergence diagnostics.
-- Grid studies and benchmark tooling.
-
-The project is an opportunity to investigate numerical methods, simulation design, and the practical challenges of computational fluid dynamics.
-
-### 7. Assumption Stress Testing (AST)
+### 6. AST and AST-RI
 
 **Repository:** [FolatheDuckofDuckingburg/assumption-stress-testing](https://github.com/FolatheDuckofDuckingburg/assumption-stress-testing)
 
-A computational exploration of how assumptions affect the recovery of underlying structures from synthetic observations.
+AST is an independent theoretical-physics research initiative. It examines the assumptions and mathematical foundations of physical theories, reproduces established results, and studies the consistency and consequences of carefully specified changes to theoretical assumptions.
 
-The project investigates:
+Its areas of investigation include general relativity, gravitation, black-hole physics, causal set theory, quantum gravity, cosmology, quantum field theory, and theoretical particle physics.
 
-- Synthetic graph generation.
-- Statistical dependence and mutual information.
-- Pairwise graph inference.
-- Precision, recall, and F1 evaluation.
-- Repeated-seed experimentation.
-- Formalization of selected mathematical propositions in Lean 4.
+**AST-RI** is the theoretical-physics research-intelligence initiative within this work. Its initial infrastructure includes a source registry and research-organization specifications.
 
-AST is exploratory. Its synthetic experiments investigate the behaviour of a particular inference setup; they do not establish new physical theories or demonstrate that existing physical theories are incorrect.
+The project distinguishes mathematical consistency from physical evidence. Reproducing an established result, formalizing a proposition, or running a computational experiment does not by itself establish a new physical theory.
 
-### 8. Graphify contributions and evaluation
+### 7. AXIOM
 
-**Repository fork:** [FolatheDuckofDuckingburg/graphify](https://github.com/FolatheDuckofDuckingburg/graphify)
+**Repository:** [The-AXIOM-Programming-Language/AXIOM](https://github.com/The-AXIOM-Programming-Language/AXIOM)
 
-Work in the Graphify ecosystem has involved exploring code-graph construction and semantic relationships in software.
+AXIOM is an independent scientific programming language being developed for computational neuroscience.
 
-Areas of interest include:
+The project is transitioning from a Python-hosted prototype to a native Rust toolchain. The current native implementation includes a small language core, syntax checking, arithmetic and string expressions, scientific unit scale names, and command-line execution. The neuroscience interpreter supports an initial neuron-simulation workflow.
 
-- Ruby mixin resolution.
-- TypeScript property and `this.field` inference.
-- AST-based code analysis.
-- Semantic graph accuracy.
-- Comparative evaluation of coding-agent workflows.
-
-I’m also interested in designing controlled benchmarks to investigate when code-graph context improves software-engineering tasks.
-
-### 9. Noggin
-
-**Repository:** [Noggin-Labs/Noggin](https://github.com/Noggin-Labs/Noggin)
-
-An educational technology project exploring adaptive and accessible learning experiences.
-
-Its broader direction includes interactive lessons, learner-facing tools, tutoring support, and flexible learning experiences.
-
-Accessibility considerations include predictable navigation, flexible pacing, alternative explanations, and configurable presentation.
-
-[Visit Noggin](https://noggin-gbdy.onrender.com/)
-
-### 10. PenPal
-
-**Repository:** [Noggin-Labs/PenPal](https://github.com/Noggin-Labs/PenPal)
-
-An exploration of accessible, social-first language learning.
-
-The project considers how language-learning tools can accommodate different reading and communication preferences through customizable text presentation, phonetic support, and multisensory learning resources.
-
-### 11. Math Lab
-
-**Repository:** [Math-Lab-official/math-lab](https://github.com/Math-Lab-official/math-lab)
-
-A developing collaborative mathematics initiative created by Emily Bu (**[@mathlabofficial\_](https://www.instagram.com/mathlabofficial_/))&#x20;**&#x66;ocused on mathematical investigations, problem-solving, and proof.
-
-Its direction includes local mathematical communities, shared investigations, learning resources, and opportunities to explore mathematics collaboratively.
+Longer-term goals include typed scientific expressions, dimensional unit checking, reproducible numerical simulation, neuroscience primitives, and structured data export. These remain roadmap goals unless documented as implemented in the repository.
 
 ---
 
-## Long-term research vision:&#x20;
+## Engineering and applied AI
 
-### Neural Computation and Cognition Lab
+### Noggin
 
-The **Neural Computation and Cognition Lab (NCCL)** is my long-term vision for a research environment connecting mathematical, computational, cognitive, and engineering approaches to understanding the nervous system.
+**Repository:** [NCCL-Research/Noggin](https://github.com/NCCL-Research/Noggin)
 
-Its envisioned research programmes include:
+An early-stage educational platform exploring accessible, flexible learning experiences. The current application includes a prototype learner interface, authored curriculum, learner presentation preferences, and integration with Noggimigo.
 
-1. **Computational Neuroscience** — modelling neural systems, neural dynamics, and information processing.
-2. **Cognitive Neuroscience** — investigating the neural mechanisms underlying learning, memory, attention, perception, and decision-making.
-3. **Neural Engineering** — developing computational and engineering approaches to interacting with neural systems.
-4. **Brain–Computer Interfaces** — studying closed-loop interaction, neural feedback, and adaptive systems.
-5. **Mathematical Neuroscience** — developing mathematical descriptions of neural and cognitive phenomena.
-6. **Scientific Machine Learning** — investigating machine-learning methods for scientific modelling, analysis, and discovery.
+The platform is not yet a complete adaptive-learning system: production learner accounts, cross-device progress synchronization, and full parent or teacher portals remain outside the current implementation.
 
-The broader ambition is to bring mathematical theory, computational experimentation, empirical research, and reproducible scientific software into one research environment.
+[Visit Noggin](https://noggin-gbdy.onrender.com/)
+
+### PenPal
+
+**Repository:** [NCCL-Research/PenPal](https://github.com/NCCL-Research/PenPal)
+
+An adaptive, social-first language-learning project exploring accessible reading, writing, and communication experiences. Its design direction includes configurable text presentation, phonetic scaffolding, and multisensory learning support.
+
+### AI Benchmark Observatory
+
+**Repository:** [FolatheDuckofDuckingburg/ai-benchmark-observatory](https://github.com/FolatheDuckofDuckingburg/ai-benchmark-observatory)
+
+An observational analysis comparing chat-tuned and pretrained language-model entries across several reasoning and instruction-following benchmarks using an archived 2025 Open LLM Leaderboard snapshot.
+
+The analysis distinguishes group differences from causal effects. The current pipeline can reproduce analyses from committed transcriptions, but those transcriptions have not all been independently verified against the original source export. Results should be interpreted with those provenance and matching limitations in mind.
+
+### Graphify contributions and evaluation
+
+**Repository:** [FolatheDuckofDuckingburg/graphify](https://github.com/FolatheDuckofDuckingburg/graphify)
+
+Exploration and contribution work in code-graph tooling, including AST-based relationships, semantic code context, and evaluation of coding-agent workflows. I’m interested in controlled tests of when graph-based context improves software-engineering tasks.
+
+### AskVerity OS
+
+**Repository:** [FolatheDuckofDuckingburg/AskVerity-OS](https://github.com/FolatheDuckofDuckingburg/AskVerity-OS)
+
+A lightweight browser-based desktop environment with an optional local language-model connection through Ollama. It explores local-first software, transparent capability boundaries, and model-assisted interaction without requiring a hosted inference API.
+
+---
+
+## Neural Computation and Cognition Lab
+
+**Organization:** [Neural Computation and Cognition Lab (NCCL)](https://github.com/NCCL-Research)
+
+NCCL is a research and development initiative focused on computational and cognitive neuroscience, neural engineering, and brain-inspired intelligent systems.
+
+Its long-term direction is to connect:
+1. Computational models of neural systems and cognition.
+2. Research on learning, memory, attention, and perception.
+3. Neural-signal analysis and brain–computer interfaces.
+4. Computational approaches to assistive and adaptive technologies.
+5. Reproducible scientific software and responsible machine learning.
+
+NCCL's project descriptions represent a mixture of active development, preliminary research, and longer-term directions; they should not be read as claims of completed or clinically validated programmes.
 
 ---
 
 ## Technical interests and tools
 
-**Programming:** Python, TypeScript, JavaScript, Ruby, C++, Lean 4
+- **Programming:** Python, Rust, TypeScript, JavaScript, C++, Lean 4.
+- **Scientific computing:** NumPy, SciPy, numerical modelling, simulation, statistical analysis.
+- **Neuroscience:** BCI data analysis, EDF event processing, neural modelling, experimental design, cognitive and computational neuroscience.
+- **Machine learning:** Hugging Face, Transformers, PyTorch, local language models, model evaluation.
+- **Research engineering:** Git, GitHub, VS Code, automated testing, CI, data provenance, reproducibility.
 
-**Scientific computing:** NumPy, SciPy, numerical simulation, statistical analysis, computational modelling
-
-**Neuroscience and research:** computational neuroscience, BCI data analysis, neural modelling, experimental methodology, reproducibility, cognitive neuroscience
-
-**Machine learning:** Hugging Face, local language models, model evaluation, scientific machine learning
-
-**Development:** Git, GitHub, VS Code, Linux environments, automated testing, CI
-
-**Mathematics:** algebra, calculus, linear algebra, differential equations, probability, statistics, mathematical modelling
+Tools and languages vary by project; a technology appearing here does not imply equal depth or production use across every repository.
 
 ---
 
@@ -239,26 +208,24 @@ The broader ambition is to bring mathematical theory, computational experimentat
 I value careful scientific reasoning over impressive-sounding claims.
 
 My approach emphasizes:
-
 - Reproducibility and transparent methodology.
-- Clear separation between observations, interpretations, and hypotheses.
-- Explicit documentation of data provenance.
-- Appropriate uncertainty and limitations.
-- Falsifiable research questions.
-- Computational tools that can be inspected and tested.
-- Mathematical clarity and empirical accountability.
+- Clear separation between observations, interpretations, hypotheses, and conclusions.
+- Explicit data and event provenance.
+- Appropriate uncertainty, limitations, and negative results.
+- Falsifiable research questions and independent validation.
+- Software that can be inspected, tested, and reproduced.
 
-A working implementation is not automatically a validated scientific result, and a promising hypothesis is not an established mechanism.
+A working implementation is not automatically a validated scientific result. A model is not automatically a faithful representation of biology. A mathematically consistent proposal is not automatically a physically true theory.
 
 ---
 
 ## Find me elsewhere
 
 - **GitHub:** [@FolatheDuckofDuckingburg](https://github.com/FolatheDuckofDuckingburg)
-- **Research organization:** [Noggin Labs](https://github.com/Noggin-Labs)
+- **Research organization:** [Neural Computation and Cognition Lab](https://github.com/NCCL-Research)
 - **ORCID:** [0009-0007-2148-5675](https://orcid.org/0009-0007-2148-5675)
+- **Hugging Face:** [FolatheDuckofDuckingburg](https://huggingface.co/FolatheDuckofDuckingburg)
 
 ---
 
-*Exploring the mathematics of complex systems, the computational foundations of cognition, and the engineering of intelligent tools.*
-
+*Understanding the brain, building computational systems inspired by it, and investigating the physical principles that shape our world.*
