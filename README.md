@@ -2,15 +2,21 @@
 
 # Hi, I'm Folarera 👩🏾‍🔬
 
-[![Psyduck](./assets/psyduck.gif)](https://pokemondb.net/pokedex/psyduck)
+<p align="center">
+  <a href="https://pokemondb.net/pokedex/psyduck">
+    <img src="./assets/psyduck.gif" alt="Psyduck" width="100">
+  </a>
+</p>
 
 **Student Researcher | Computational Neuroscience · Cognitive Science · Neural Engineering · Machine Learning**
+______________________________________________________________________________________________________________
 
 ### How does intelligence actually work?
 
 I'm interested in understanding how brains learn, remember, reason, and make sense of the world — and how we can investigate these processes through computational models.
 
 I work across computational neuroscience, cognitive science, and machine learning, exploring ideas through research, experimentation, and software. I'm particularly interested in the relationship between biological intelligence and artificial systems, and in what studying one can teach us about the other.
+______________________________________________________________________________________________________________
 
 ## 🔬 Research
 
