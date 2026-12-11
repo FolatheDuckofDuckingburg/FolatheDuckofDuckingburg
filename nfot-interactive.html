@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f1e9">
+<meta name="description" content="The original NFOT Version 6 manuscript: operational definition, derived-data audit, and validation requirements for the Write-Back Gap.">
+<title>The Write-Back Gap — NFOT · Folarera Kassim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--paper:#f5f1e9;--paper2:#faf8f3;--ink:#292720;--muted:#777166;--faint:#aaa397;--line:#d9d2c6;--accent:#b45f43;--accent-soft:#ead5c8;--olive:#777b5b;--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--rail:245px;--content:850px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:35px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.85 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}button,input{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}::selection{background:var(--accent-soft);color:var(--ink)}
+.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(28px,calc((100vw - 1320px)/2));position:sticky;top:0;background:rgba(245,241,233,.94);backdrop-filter:blur(12px);z-index:20}.brand{font:1.3rem var(--serif);letter-spacing:-.04em}.brand span{color:var(--accent)}.topbar-right{display:flex;gap:24px;align-items:center;color:var(--muted);font-size:.72rem}.topbar-right a:hover{color:var(--accent)}.progress-track{height:2px;background:transparent;position:fixed;top:66px;left:0;right:0;z-index:21}.progress-fill{height:100%;width:0;background:var(--accent)}
+.layout{max-width:1320px;margin:0 auto;padding:0 34px;display:grid;grid-template-columns:var(--rail) minmax(0,var(--content));gap:78px;align-items:start}.reading-rail{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;padding:44px 0 30px;scrollbar-width:thin}.rail-label,.paper-kicker,.interactive-label,.footer-kicker{font-size:.64rem;font-weight:700;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}.reading-rail #TOC{margin-top:18px}.reading-rail #TOC ul{list-style:none;margin:0;padding:0}.reading-rail #TOC ul ul{padding-left:13px;margin:5px 0 9px;border-left:1px solid var(--line)}.reading-rail #TOC li{margin:0}.reading-rail #TOC a{display:block;padding:5px 9px;color:var(--muted);font-size:.72rem;line-height:1.45;border-left:1px solid transparent;margin-left:-1px}.reading-rail #TOC a:hover,.reading-rail #TOC a.active{color:var(--accent);border-left-color:var(--accent)}.reading-rail #TOC ul ul a{font-size:.66rem}.rail-bottom{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.67rem}.rail-bottom a{color:var(--accent)}
+main{min-width:0;padding-bottom:50px}.paper-hero{padding:76px 0 43px;border-bottom:1px solid var(--ink)}.paper-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kicker-rule{width:24px;height:1px;background:var(--accent)}.version{margin-left:auto;color:var(--muted);font-size:.59rem}.paper-hero h1{font:clamp(3rem,6.1vw,5.8rem)/1.02 var(--serif);letter-spacing:-.06em;font-weight:400;margin:28px 0 18px;max-width:900px}.paper-hero h1 em{color:var(--accent);font-weight:400}.paper-subtitle{font:1.3rem/1.5 var(--serif);max-width:720px;color:#625e55;margin:0 0 28px}.paper-byline{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:.72rem}.paper-byline span:first-child{color:var(--ink);font-weight:700}.paper-byline a{color:var(--accent)}.hero-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:29px}.action-link{font-size:.75rem;font-weight:700;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:3px}.quiet-button{border:0;background:none;padding:0;color:var(--muted);font-size:.7rem;cursor:pointer}.quiet-button:hover{color:var(--accent)}
+.abstract-panel{padding:27px 0 31px;border-bottom:1px solid var(--line);transition:opacity .2s}.abstract-panel.collapsed .abstract-content{display:none}.abstract-heading{display:flex;justify-content:space-between;color:var(--accent);font-size:.63rem;font-weight:700;letter-spacing:.14em}.abstract-heading span+span{color:var(--faint)}.abstract-content{columns:2;column-gap:38px;margin-top:15px}.abstract-content p{font-size:.77rem;line-height:1.85;color:#625e55;margin:0 0 12px;break-inside:avoid}.abstract-content em{color:var(--ink)}
+.interactive-lab{margin:38px 0 20px;padding:25px 28px 19px;background:var(--paper2);border:1px solid var(--line)}.interactive-label{display:flex;justify-content:space-between;gap:12px}.interactive-label span{color:var(--faint)}.explorer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;margin-top:14px}.explorer-grid h2,.glance-intro h2{font:2rem/1.1 var(--serif);letter-spacing:-.04em;margin:8px 0}.explorer-grid p,.glance-intro p{font-size:.77rem;color:var(--muted);line-height:1.8;margin:0 0 18px}.slider-row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:16px 0}.slider-row label{font-size:.72rem;color:var(--ink)}.slider-row output{font-size:.72rem;font-variant-numeric:tabular-nums;color:var(--accent)}.slider-row input{grid-column:1/-1;width:100%;accent-color:var(--accent)}.interval-result{border-left:1px solid var(--line);padding:10px 0 5px 28px;align-self:stretch}.result-label{font-size:.61rem;letter-spacing:.13em;color:var(--muted);font-weight:700}.result-value{font:3.5rem/1.1 var(--serif);letter-spacing:-.05em;margin:9px 0 19px}.result-value small{font: .75rem var(--sans);color:var(--muted);letter-spacing:0}.timeline{height:24px;position:relative;margin:0 2px 10px}.timeline-line{position:absolute;left:0;right:0;top:10px;height:1px;background:var(--line)}.marker{position:absolute;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--paper2);box-shadow:0 0 0 1px var(--accent);transform:translateX(-50%)}.marker-end{background:var(--olive);box-shadow:0 0 0 1px var(--olive)}.timeline-caption{font-size:.62rem;color:var(--muted)}.interval-result p{font-size:.69rem;color:var(--muted);margin:7px 0 0}.explorer-footnote{border-top:1px solid var(--line);padding-top:13px;margin:18px 0 0!important;font-size:.67rem!important;color:var(--faint)!important}.data-glance{display:grid;grid-template-columns:1fr 1.2fr;gap:22px 40px;padding:28px 0 35px;border-bottom:1px solid var(--ink);margin-bottom:48px}.glance-intro h2{font-size:1.7rem}.glance-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:15px 24px}.glance-stats div{border-bottom:1px solid var(--line);padding-bottom:8px}.glance-stats strong{display:block;font:2rem/1.1 var(--serif);letter-spacing:-.04em}.glance-stats strong small{font: .9rem var(--sans);color:var(--muted)}.glance-stats span{font-size:.65rem;color:var(--muted)}.accuracy-row{grid-column:1/-1}.accuracy-title,.accuracy-legend{display:flex;justify-content:space-between;gap:15px;font-size:.67rem;color:var(--muted)}.accuracy-title strong{color:var(--ink)}.accuracy-bar{height:5px;background:#ded8ce;margin:9px 0 6px}.accuracy-bar span{display:block;width:82.88%;height:100%;background:var(--olive)}.accuracy-legend{font-size:.61rem;color:var(--faint)}
+/* Manuscript typography */
+main>h1{font:2.45rem/1.12 var(--serif);letter-spacing:-.045em;font-weight:400;margin:62px 0 25px;padding-top:18px;border-top:1px solid var(--ink);scroll-margin-top:90px}main>h1:first-of-type{margin-top:40px}main h2{font:1.65rem/1.2 var(--serif);letter-spacing:-.035em;font-weight:400;margin:36px 0 13px;scroll-margin-top:90px}main h3{font:1.25rem/1.25 var(--serif);font-weight:400;margin:28px 0 10px;scroll-margin-top:90px}main p{margin:0 0 17px;color:#4f4b43;font-size:.86rem;line-height:1.95}main strong{color:var(--ink)}main em{color:var(--ink)}main ol,main ul{padding-left:23px;color:#4f4b43;font-size:.83rem;line-height:1.85;margin:10px 0 20px}main li{padding-left:4px;margin:4px 0}main blockquote{margin:20px 0;padding:13px 20px;border-left:2px solid var(--accent);background:var(--paper2);color:var(--muted)}main code{font: .78em ui-monospace,SFMono-Regular,Consolas,monospace;background:#ece6dc;padding:2px 4px;border-radius:2px;color:#53483e}main pre{overflow:auto;background:#eee8de;padding:15px}main table{border-collapse:collapse;width:100%;margin:24px 0 30px;font-size:.76rem;line-height:1.6}main th{text-align:left;color:var(--ink);font-weight:700;border-bottom:1px solid var(--ink);padding:9px 11px}main td{padding:8px 11px;border-bottom:1px solid var(--line);color:#5d584f}main tr:last-child td{border-bottom:1px solid var(--ink)}main .math.display{overflow-x:auto;padding:12px 0}main .citation-links{font-size:.72em;white-space:normal}main .citation-links a{color:var(--accent);border-bottom:1px solid var(--accent-soft)}main a.uri{color:var(--accent);overflow-wrap:anywhere}main .thebibliography{border-top:1px solid var(--line);padding-top:15px}main .thebibliography p{font-size:.76rem;margin-bottom:14px}main .thebibliography a{color:var(--accent);overflow-wrap:anywhere}
+.paper-footer{display:flex;justify-content:space-between;gap:25px;align-items:end;border-top:1px solid var(--ink);margin-top:70px;padding:25px 0 55px}.paper-footer p{max-width:570px;font:1.25rem/1.45 var(--serif);color:var(--ink);margin:9px 0 0}.paper-footer>a{color:var(--accent);font-size:.72rem;white-space:nowrap}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr);gap:38px; padding:0 25px}.abstract-content{columns:1}}
+@media(max-width:760px){.topbar{padding:0 20px;height:60px}.topbar-right{gap:12px}.topbar-right a:nth-child(2){display:none}.progress-track{top:60px}.layout{display:block;padding:0 21px}.reading-rail{position:relative;top:auto;max-height:none;padding:16px 0;border-bottom:1px solid var(--line)}.reading-rail #TOC{display:none}.reading-rail.open #TOC{display:block;max-height:55vh;overflow:auto}.rail-bottom{display:none}.paper-hero{padding:53px 0 32px}.paper-hero h1{font-size:clamp(2.8rem,12vw,4.3rem)}.version{margin-left:0;width:100%}.explorer-grid,.data-glance{grid-template-columns:1fr}.interval-result{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.glance-stats{grid-template-columns:repeat(4,1fr);gap:10px}.glance-stats strong{font-size:1.5rem}.accuracy-row{grid-column:1}.paper-footer{align-items:start;flex-direction:column}.paper-footer p{font-size:1.1rem}main>h1{font-size:2rem}}
+@media(max-width:430px){.topbar-right{font-size:.64rem}.hero-actions{gap:13px}.glance-stats{grid-template-columns:repeat(2,1fr)}.interactive-lab{padding:20px 17px}.accuracy-title{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media print{.topbar,.progress-track,.reading-rail,.hero-actions,.interactive-lab,.data-glance{display:none!important}.layout{display:block;max-width:none;padding:0}.paper-hero{padding-top:0}.abstract-content{columns:1}body{background:white}.paper-hero h1{font-size:36pt}main>h1{break-before:page}}
+</style>
+</head><body>
+<div class="topbar"><a class="brand" href="../index.html">Folarera Kassim<span>.</span></a><div class="topbar-right"><a href="../index.html">Portfolio ↗</a><a href="https://github.com/NCCL-Research/NFOT" target="_blank" rel="noopener">NFOT repository ↗</a></div></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="layout">
+<aside class="reading-rail" id="readingRail"><div class="rail-label">IN THIS PAPER</div><nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+<li><a href="#operational-definition"
+id="toc-operational-definition">Operational Definition</a>
+<ul>
+<li><a href="#the-write-back-gap" id="toc-the-write-back-gap">The
+Write-Back Gap</a></li>
+<li><a href="#candidate-event-mapping-for-bigp3bci"
+id="toc-candidate-event-mapping-for-bigp3bci">Candidate event mapping
+for bigP3BCI</a></li>
+<li><a href="#trial-correspondence-and-timing-layer"
+id="toc-trial-correspondence-and-timing-layer">Trial correspondence and
+timing layer</a></li>
+<li><a href="#distinguishing-wbg-from-post-selection-delay"
+id="toc-distinguishing-wbg-from-post-selection-delay">Distinguishing WBG
+from post-selection delay</a></li>
+</ul></li>
+<li><a href="#research-questions-and-evidential-levels"
+id="toc-research-questions-and-evidential-levels">Research Questions and
+Evidential Levels</a>
+<ul>
+<li><a href="#descriptive" id="toc-descriptive">Descriptive</a></li>
+<li><a href="#associational"
+id="toc-associational">Associational</a></li>
+<li><a href="#predictive" id="toc-predictive">Predictive</a></li>
+<li><a href="#causal" id="toc-causal">Causal</a></li>
+<li><a href="#mechanistic" id="toc-mechanistic">Mechanistic</a></li>
+</ul></li>
+<li><a href="#dataset-derived-table-and-provenance"
+id="toc-dataset-derived-table-and-provenance">Dataset, Derived Table,
+and Provenance</a>
+<ul>
+<li><a href="#dataset-context-and-audit-scope"
+id="toc-dataset-context-and-audit-scope">Dataset context and audit
+scope</a></li>
+<li><a href="#derived-table-descriptive-results"
+id="toc-derived-table-descriptive-results">Derived-table descriptive
+results</a></li>
+<li><a href="#timestamp-quantisation-and-recording-completeness"
+id="toc-timestamp-quantisation-and-recording-completeness">Timestamp
+quantisation and recording completeness</a></li>
+<li><a href="#event-and-label-provenance"
+id="toc-event-and-label-provenance">Event and label provenance</a></li>
+<li><a href="#software-timing-prototype"
+id="toc-software-timing-prototype">Software timing prototype</a></li>
+</ul></li>
+<li><a href="#statistical-audit-of-the-supplied-table"
+id="toc-statistical-audit-of-the-supplied-table">Statistical Audit of
+the Supplied Table</a>
+<ul>
+<li><a href="#within-participant-association"
+id="toc-within-participant-association">Within-participant
+association</a></li>
+<li><a href="#between-participant-association"
+id="toc-between-participant-association">Between-participant
+association</a></li>
+<li><a href="#exploratory-leave-one-participant-out-checks"
+id="toc-exploratory-leave-one-participant-out-checks">Exploratory
+leave-one-participant-out checks</a></li>
+<li><a href="#historical-inferential-results"
+id="toc-historical-inferential-results">Historical inferential
+results</a></li>
+</ul></li>
+<li><a href="#statistical-framework-for-further-evaluation"
+id="toc-statistical-framework-for-further-evaluation">Statistical
+Framework for Further Evaluation</a>
+<ul>
+<li><a href="#within--and-between-participant-decomposition"
+id="toc-within--and-between-participant-decomposition">Within- and
+between-participant decomposition</a></li>
+<li><a href="#predictive-validation"
+id="toc-predictive-validation">Predictive validation</a></li>
+<li><a href="#distributional-features"
+id="toc-distributional-features">Distributional features</a></li>
+</ul></li>
+<li><a href="#prospective-causal-validation"
+id="toc-prospective-causal-validation">Prospective Causal Validation</a>
+<ul>
+<li><a href="#design-principle" id="toc-design-principle">Design
+principle</a></li>
+<li><a href="#randomized-post-selection-delay"
+id="toc-randomized-post-selection-delay">Randomized post-selection
+delay</a></li>
+<li><a href="#separating-mean-delay-and-variability"
+id="toc-separating-mean-delay-and-variability">Separating mean delay and
+variability</a></li>
+<li><a href="#protocol-requirements"
+id="toc-protocol-requirements">Protocol requirements</a></li>
+</ul></li>
+<li><a href="#alternative-explanations-and-falsification-criteria"
+id="toc-alternative-explanations-and-falsification-criteria">Alternative
+Explanations and Falsification Criteria</a></li>
+<li><a href="#limitations" id="toc-limitations">Limitations</a></li>
+<li><a href="#ethics-and-data-governance"
+id="toc-ethics-and-data-governance">Ethics and Data Governance</a></li>
+<li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+<li><a href="#data-and-code-availability"
+id="toc-data-and-code-availability">Data and Code Availability</a></li>
+<li><a href="#funding" id="toc-funding">Funding</a></li>
+<li><a href="#competing-interests"
+id="toc-competing-interests">Competing Interests</a></li>
+</ul>
+</nav><div class="rail-bottom">NFOT · Version 6<br><a href="#top">Return to title ↑</a></div></aside>
+<main id="paper">
+<header class="paper-hero" id="top">
+  <div class="paper-kicker"><span class="kicker-rule"></span> NEURAL FEEDBACK OPTIMIZATION THEORY <span class="version">VERSION 6 · 07 NOVEMBER 2026</span></div>
+  <h1>The Write-Back Gap in a <em>P300-Based Closed-Loop System</em></h1>
+  <p class="paper-subtitle">Operational Definition, Derived-Data Audit, and Validation Requirements for NFOT</p>
+  <div class="paper-byline"><span>Folarera Ayobami Kassim</span><span>Independent research manuscript</span><a href="https://orcid.org/0009-0007-2148-5675">ORCID ↗</a></div>
+  <div class="hero-actions"><a class="action-link" href="https://github.com/NCCL-Research/NFOT" target="_blank" rel="noopener">Repository and source ↗</a><button class="quiet-button" id="abstractToggle" aria-expanded="true">Collapse abstract <span>−</span></button><button class="quiet-button" onclick="window.print()">Print paper ↗</button></div>
+</header>
+<section class="abstract-panel" id="abstractPanel" aria-label="Abstract">
+  <div class="abstract-heading"><span>ABSTRACT</span><span>01 / PAPER OVERVIEW</span></div>
+  <div class="abstract-content">
+<div class="abstract-title">Abstract</div>
+<p>Neural Feedback Optimization Theory (NFOT) investigates whether a
+protocol-defined interval between stimulus onset and a subsequent
+feedback event contains useful information in closed-loop learning
+systems. This paper defines the <em>Write-Back Gap</em> (WBG) as <span
+class="math inline">\(L_i=t_{\mathrm{fb},i}-t_{0,i}\)</span>, where
+<span class="math inline">\(t_{0,i}\)</span> is intended to be the first
+verified rising edge of the <code>StimulusBegin</code> event during the
+during-trial phase and <span
+class="math inline">\(t_{\mathrm{fb},i}\)</span> the corresponding
+rising edge of <code>DisplayResult</code> during the post-trial phase.
+The event mapping is a specification for source-level validation; it has
+not yet been verified against the complete source event streams used to
+construct the available NFOT table.</p>
+<p>The supplied derived table contains 444 trial rows from 15
+participant identifiers and 74 recording files, all labelled as the
+ADdiff condition. It contains 368 rows coded correct (82.88%). The
+stored interval has a mean of 7.060 s, a sample standard deviation of
+3.321 s, and a median of 6.125 s. All 444 rows satisfy the stored
+arithmetic identity <span
+class="math inline">\(L_s=t_{\mathrm{fb},s}-t_{0,s}\)</span> at a
+tolerance of <span class="math inline">\(10^{-12}\)</span> s. However,
+all stored timestamps lie on a 0.125-s grid, one six-trial recording
+block is unaccounted for, and the source-level event pairing, time
+units, and target labels remain unverified. The official bigP3BCI
+dictionary defines <code>StimulusType</code> as a binary
+target/non-target marker, not a character identifier; it identifies
+<code>CurrentTarget</code> as the target-character index and
+<code>SelectedTarget</code> as the predicted selection. The historical
+extraction and label construction therefore require reconstruction from
+authoritative source data.</p>
+<p>Previously reported regression, leave-one-subject-out, and AUC
+findings are retained as historical results but are not independently
+reproduced. A separate exploratory audit of the supplied table found a
+small within-participant linear-probability slope whose
+participant-clustered 95% confidence interval included zero; an
+unadjusted between-participant association was larger but is
+cross-sectional and confounded. A separate exploratory prediction
+comparison did not show incremental AUC from the tested
+prior-gap-variance feature and was highly unstable.</p>
+<p>NFOT is consequently presented as a candidate temporal measurement
+and validation framework, not an established biological mechanism,
+causal law, or optimization result. A prospective causal test must
+randomize post-selection feedback delay and evaluate a subsequent
+outcome, because a delay delivered after response selection cannot cause
+the correctness of that already-completed response.</p>
+</div>
+</section>
+
+<section class="interactive-lab" aria-labelledby="explorer-title">
+  <div class="interactive-label">INTERACTIVE NOTE <span>MEASUREMENT EXPLORER</span></div>
+  <div class="explorer-grid">
+    <div>
+      <h2 id="explorer-title">Explore the interval.</h2>
+      <p>Move the event markers to see how the operational interval is calculated. These controls use illustrative timestamps only; they are not a recovered participant trial.</p>
+      <div class="slider-row"><label for="t0Slider">Stimulus marker <code>t₀</code></label><output id="t0Out">1.20 s</output><input id="t0Slider" type="range" min="0" max="10" step="0.05" value="1.2"></div>
+      <div class="slider-row"><label for="tfbSlider">Feedback marker <code>t<sub>fb</sub></code></label><output id="tfbOut">4.70 s</output><input id="tfbSlider" type="range" min="0" max="15" step="0.05" value="4.7"></div>
+    </div>
+    <div class="interval-result"><div class="result-label">CALCULATED INTERVAL</div><div class="result-value"><span id="gapValue">3.50</span><small>seconds</small></div><div class="timeline" aria-label="Illustrative event timeline"><span class="timeline-line"></span><span class="marker marker-start" id="startMarker"></span><span class="marker marker-end" id="endMarker"></span><span class="timeline-caption" id="timelineCaption">t₀ 1.20 s → t₍fb₎ 4.70 s</span></div><p id="gapStatus" aria-live="polite">A positive interval: the feedback marker follows the stimulus marker.</p></div>
+  </div>
+  <p class="explorer-footnote">The explorer demonstrates the arithmetic definition <em>L = t<sub>fb</sub> − t<sub>0</sub></em>. It does not validate event pairing, physical display onset, or the timestamps in the audited dataset.</p>
+</section>
+<section class="data-glance" aria-label="Derived table overview">
+  <div class="glance-intro"><span class="interactive-label">THE AUDITED TABLE</span><h2>What the supplied table contains.</h2><p>Descriptive values from the derived artifact, not independently verified source-level measurements.</p></div>
+  <div class="glance-stats"><div><strong>444</strong><span>trial rows</span></div><div><strong>15</strong><span>participant IDs</span></div><div><strong>74</strong><span>recording files</span></div><div><strong>7.060 <small>s</small></strong><span>mean stored WBG</span></div></div>
+  <div class="accuracy-row"><div class="accuracy-title"><span>Stored outcome labels</span><strong>82.88% coded correct</strong></div><div class="accuracy-bar" role="img" aria-label="368 of 444 rows coded correct, 82.88 percent"><span></span></div><div class="accuracy-legend"><span>368 coded correct</span><span>76 coded incorrect</span></div></div>
+</section>
+
+
+<p><strong>Keywords:</strong> brain–computer interface; P300 speller;
+feedback timing; temporal measurement; closed-loop learning; eligibility
+traces; reproducibility; computational neuroscience</p>
+<h1 id="introduction">Introduction</h1>
+<p>Closed-loop systems repeatedly acquire a participant’s response,
+process information about that response, and return feedback that may
+influence later behaviour. Examples include brain–computer interfaces
+(BCIs), adaptive learning environments, and interactive systems in which
+system outputs are delivered over a sequence of trials. Feedback timing
+is one component of this loop, but the meaning of a reported interval
+depends on the events used to define its endpoints.</p>
+<p>Research on P300-based BCIs has examined feedback and update timing,
+with results that depend on the task and feedback schedule rather than
+establishing one universally optimal interval <span class="citation-links">(<a href="https://doi.org/10.1109/EMBC.2015.7318856" target="_blank" rel="noopener">Arvaneh et al., 2015</a>; <a href="https://doi.org/10.1098/rsos.170660" target="_blank" rel="noopener">Darvishi et al., 2017</a>)</span>. In particular, the
+interval from stimulus onset to feedback can include several distinct
+processes: stimulus presentation, participant response formation,
+response selection, signal processing, software execution,
+communication, rendering, and display. A timestamp difference that spans
+these processes should not be interpreted as a direct measure of any one
+component.</p>
+<p>Neural Feedback Optimization Theory (NFOT) proposes the
+<em>Write-Back Gap</em> as a candidate trial-level temporal variable.
+The name refers to the interval between a protocol-defined initiating
+event and a corresponding feedback event. The central question is
+whether this interval, or prespecified features of its distribution,
+adds descriptive, explanatory, or predictive information in a specified
+closed-loop system. The question is not whether shorter intervals are
+always better, nor whether lower temporal variability must improve
+performance.</p>
+<p>The present paper is deliberately limited in its claims. It provides
+an operational definition, reports what can be recomputed from the
+available derived table, distinguishes a new exploratory audit from
+earlier reported analyses, and specifies the evidence required for
+stronger claims. The current table represents one ADdiff subset of the
+bigP3BCI dataset; it does not establish generality across BCI paradigms,
+devices, or educational systems <span class="citation-links">(<a href="https://doi.org/10.13026/0byy-ry86" target="_blank" rel="noopener">Mainsah et al., 2025</a>)</span>.</p>
+<p>The paper has six objectives:</p>
+<ol>
+<li><p>define the Write-Back Gap and its candidate event
+boundaries;</p></li>
+<li><p>distinguish the full stimulus-to-feedback interval from a
+post-selection feedback delay;</p></li>
+<li><p>document the derived-table audit, including newly identified
+resolution and completeness limitations;</p></li>
+<li><p>report the evidential status of historical and newly computed
+statistics;</p></li>
+<li><p>specify a source-level reconstruction and statistical validation
+plan; and</p></li>
+<li><p>describe a prospective experiment capable of testing a causal
+effect on a subsequent outcome.</p></li>
+</ol>
+<h1 id="operational-definition">Operational Definition</h1>
+<h2 id="the-write-back-gap">The Write-Back Gap</h2>
+<p>For trial <span class="math inline">\(i\)</span>, define <span
+class="math display">\[L_i \equiv \mathrm{WBG}_i
+    = t_{\mathrm{fb},i}-t_{0,i},
+    \label{eq:wbg}\]</span> where:</p>
+<ul>
+<li><p><span class="math inline">\(t_{0,i}\)</span> is the timestamp of
+the first verified stimulus-onset event assigned to trial <span
+class="math inline">\(i\)</span>;</p></li>
+<li><p><span class="math inline">\(t_{\mathrm{fb},i}\)</span> is the
+timestamp of the corresponding feedback-display event; and</p></li>
+<li><p><span class="math inline">\(L_i\)</span> is the elapsed time
+between those two events.</p></li>
+</ul>
+<p>The symbol <span class="math inline">\(L\)</span> denotes the numeric
+interval; WBG is the name of the construct. The subscript <span
+class="math inline">\(0\)</span> identifies the initiating event in this
+operational definition. It does not imply the onset of all neural or
+cognitive processing associated with the trial.</p>
+<h2 id="candidate-event-mapping-for-bigp3bci">Candidate event mapping
+for bigP3BCI</h2>
+<p>The official bigP3BCI data dictionary distinguishes four phases:
+pre-run (Phase 0), pre-trial (Phase 1), during-trial (Phase 2), and
+post-trial (Phase 3). It defines <code>StimulusBegin</code> as the
+stimulus off/on marker, <code>StimulusType</code> as a binary
+non-target/target-stimulus marker, <code>CurrentTarget</code> as the
+target-character index during Phase 2, and <code>DisplayResult</code> as
+the feedback-presented marker during Phase 3.
+<code>SelectedTarget</code> denotes the predicted target character in
+the post-trial phase <span class="citation-links">(<a href="https://doi.org/10.13026/0byy-ry86" target="_blank" rel="noopener">Mainsah et al., 2025</a>)</span>.</p>
+<p>For a source-level reconstruction, the candidate endpoints are
+therefore: <span class="math display">\[\begin{aligned}
+    t_{0,i} &amp;\leftarrow \text{first verified }0\!\to\!1\text{
+transition of \texttt{StimulusBegin} in Phase 2},\\
+    t_{\mathrm{fb},i} &amp;\leftarrow \text{corresponding
+}0\!\to\!1\text{ transition of \texttt{DisplayResult} in Phase 3}.
+\end{aligned}\]</span> The singular channel name
+<code>DisplayResult</code> is used here because it is the name in the
+official dictionary. A legacy plural alias, <code>DisplayResults</code>,
+should be accepted only through a documented conversion rule that
+records the original field name.</p>
+<p>This event mapping is a proposed reconstruction specification, not a
+claim that the available 444-row table has been shown to follow it. The
+raw EDF files or complete trusted converted event streams, converter
+settings, timestamp units, and source-level trial manifest were not
+present in the audited NFOT repository state. The mapping must be
+checked sample-by-sample or row-by-row against those materials before
+any corrected extraction is treated as verified.</p>
+<h2 id="trial-correspondence-and-timing-layer">Trial correspondence and
+timing layer</h2>
+<p>A valid calculation requires evidence that both events belong to the
+same trial. The reconstruction must establish trial boundaries, phase
+transitions, event polarity, handling of repeated markers, the common
+time base, units, and the relationship between source events and the
+derived trial identifier. If an event is missing or ambiguous, the trial
+must be flagged or excluded under a prespecified rule; an unrelated
+event must not be substituted silently.</p>
+<p>A software command to display feedback is not necessarily the
+physical moment at which the participant can see it. Software timing and
+physical presentation timing can differ because of operating-system
+scheduling, display refresh, rendering, buffering, scan position, and
+hardware behaviour. These discrepancies have been documented in
+experimental timing studies <span class="citation-links">(<a href="https://doi.org/10.1371/journal.pone.0085108" target="_blank" rel="noopener">Garaizar et al., 2014</a>; <a href="https://doi.org/10.7717/peerj.9414" target="_blank" rel="noopener">Bridges et al., 2020</a>)</span>. If the scientific
+question concerns visual onset, the onset should be measured
+independently with validated instrumentation (for example, a
+photodetector or photodiode) and a declared event criterion.</p>
+<p>WBG is therefore an operational interval between recorded system
+events. It is not automatically neural processing time,
+response-selection time, display-photon latency, computational execution
+time, synaptic eligibility duration, or a causal measure of
+learning.</p>
+<h2 id="distinguishing-wbg-from-post-selection-delay">Distinguishing WBG
+from post-selection delay</h2>
+<p>The full interval <span class="math inline">\(L_i\)</span> begins at
+stimulus onset. A prospective experiment that randomizes feedback timing
+only after response selection manipulates a different quantity: <span
+class="math display">\[D_i = t_{\mathrm{fb},i}-t_{\mathrm{sel},i},
+    \label{eq:postselection}\]</span> where <span
+class="math inline">\(t_{\mathrm{sel},i}\)</span> is the timestamp at
+which the participant’s response has been committed. When the event
+order is <span
+class="math inline">\(t_{0,i}&lt;t_{\mathrm{sel},i}&lt;t_{\mathrm{fb},i}\)</span>,
+the interval decomposes as <span class="math display">\[L_i =
+(t_{\mathrm{sel},i}-t_{0,i})+D_i.
+    \label{eq:decomposition}\]</span> Thus, randomized <span
+class="math inline">\(D_i\)</span> is not interchangeable with
+observational WBG. In particular, a feedback delay assigned after
+selection cannot cause the correctness of the selection that has already
+occurred. Its causal effect must be assessed on a subsequent
+outcome.</p>
+<h1 id="research-questions-and-evidential-levels">Research Questions and
+Evidential Levels</h1>
+<p>NFOT separates five questions that require different evidence.</p>
+<h2 id="descriptive">Descriptive</h2>
+<p>What is the distribution of WBG in a specified task and system?
+Relevant summaries include the mean, median, dispersion, quantiles,
+within-participant variation, between-participant variation, and
+temporal dependence. A distributional summary alone does not show that
+timing affects performance.</p>
+<h2 id="associational">Associational</h2>
+<p>Is WBG associated with an outcome after accounting for participant,
+recording, trial, and task characteristics? Such an association may
+reflect confounding, selection, measurement error, or reverse temporal
+relationships. It is not by itself causal.</p>
+<h2 id="predictive">Predictive</h2>
+<p>Does WBG improve prediction beyond conventional latency and task
+covariates on data not used for fitting, preprocessing, feature
+selection, or model selection? Predictive utility requires evaluation at
+the unit relevant to the intended use. Prediction for unseen
+participants requires participant-grouped validation; online prediction
+for an existing participant requires a time-ordered design that uses
+only information available at prediction time.</p>
+<h2 id="causal">Causal</h2>
+<p>Does experimentally changing feedback timing alter a subsequent
+outcome? This requires randomized assignment of the delay and an outcome
+measured after the intervention. Observational variation in WBG cannot
+establish this effect.</p>
+<h2 id="mechanistic">Mechanistic</h2>
+<p>Does feedback timing affect learning through a specified neural or
+computational process? This requires direct evidence for the proposed
+process. Eligibility-trace research provides theoretical motivation for
+studying temporally separated events, but it does not establish WBG as a
+measurement of a synaptic trace <span class="citation-links">(<a href="https://doi.org/10.1016/j.neuron.2015.09.037" target="_blank" rel="noopener">He et al., 2015</a>; <a href="https://doi.org/10.1093/cercor/bhl152" target="_blank" rel="noopener">Izhikevich, 2007</a>; <a href="https://doi.org/10.1111/ejn.13921" target="_blank" rel="noopener">Shindou et al., 2019</a>)</span>.</p>
+<h1 id="dataset-derived-table-and-provenance">Dataset, Derived Table,
+and Provenance</h1>
+<h2 id="dataset-context-and-audit-scope">Dataset context and audit
+scope</h2>
+<p>The derived table examined here is associated with the Study M ADdiff
+recordings in bigP3BCI, an open P300-based BCI dataset distributed
+through PhysioNet <span class="citation-links">(<a href="https://doi.org/10.13026/0byy-ry86" target="_blank" rel="noopener">Mainsah et al., 2025</a>)</span>. The audit is restricted to the NFOT
+repository artifacts available for inspection. The raw EDF recordings
+are not included in that repository snapshot; this statement does not
+imply that the source dataset is unavailable from PhysioNet.</p>
+<p>The audited file is
+<code>StimulusAnalysis(final)/pooled_trials_full (1).csv</code>, with
+SHA-256 digest:</p>
+<blockquote>
+<p>2b030f2cec7a6d357b21b81cf050d02f6d2556a3aa55bd29a0876cfdf5074105</p>
+</blockquote>
+<p>The table has 444 rows and 14 columns. It contains 15 participant
+identifiers and 74 recording-file identifiers. All 74 files are labelled
+ADdiff; no Checkerboard (CB) recordings are present in this table.
+Accordingly, this sample cannot support a cross-paradigm comparison.</p>
+<h2 id="derived-table-descriptive-results">Derived-table descriptive
+results</h2>
+<p>The outcome field <code>Y</code> contains 368 rows coded 1 and 76
+rows coded 0. Its stored accuracy is <span
+class="math display">\[\widehat{A}_{\mathrm{stored}}=\frac{368}{444}=0.8288
+    \quad (82.88\%).
+    \label{eq:accuracy}\]</span> The word <em>stored</em> is
+intentional: this is the proportion of rows carrying a correct label in
+the supplied table, not an independently verified estimate based on a
+fresh source-level reconstruction.</p>
+<div id="tab:descriptives">
+<table>
+<caption>Descriptive statistics recomputed from the supplied derived
+table.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Trial rows</td>
+<td style="text-align: right;">444</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Participant identifiers</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Recording files</td>
+<td style="text-align: right;">74</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rows coded correct / incorrect</td>
+<td style="text-align: right;">368 / 76</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stored accuracy</td>
+<td style="text-align: right;">82.88%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean <span
+class="math inline">\(L_s\)</span></td>
+<td style="text-align: right;">7.060 s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sample standard deviation of <span
+class="math inline">\(L_s\)</span></td>
+<td style="text-align: right;">3.321 s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Median <span
+class="math inline">\(L_s\)</span></td>
+<td style="text-align: right;">6.125 s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Minimum / maximum <span
+class="math inline">\(L_s\)</span></td>
+<td style="text-align: right;">1.875 / 15.000 s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Distinct stored <span
+class="math inline">\(L_s\)</span> values</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stored timestamp grid</td>
+<td style="text-align: right;">0.125 s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All 444 rows satisfy the stored arithmetic identity <span
+class="math display">\[L_{s,i}=t_{\mathrm{fb},s,i}-t_{0,s,i}\]</span>
+within an absolute tolerance of <span
+class="math inline">\(10^{-12}\)</span> s. The audit also found no
+missing values in the checked fields, no duplicate full rows, and no
+duplicate <span
+class="math inline">\((\text{file},\text{trial})\)</span> keys. In
+addition, the stored label satisfies <span
+class="math inline">\(Y=\mathbb{1}(\texttt{selected\_cell}=\texttt{true\_target})\)</span>
+for all 444 rows. These checks establish internal arithmetic and table
+consistency only. They do not verify that the timestamp fields or the
+two target-related fields were correctly derived from the authoritative
+source events.</p>
+<h2 id="timestamp-quantisation-and-recording-completeness">Timestamp
+quantisation and recording completeness</h2>
+<p>Every stored value of <span class="math inline">\(t_{0,s}\)</span>,
+<span class="math inline">\(t_{\mathrm{fb},s}\)</span>, and <span
+class="math inline">\(L_s\)</span> lies on a 0.125-s (125-ms) grid. The
+stored table therefore does not encode timing increments finer than 125
+ms. This is a property of the supplied derived artifact; it is not proof
+that the original acquisition system had a physical timing resolution of
+125 ms. No claim about sub-125-ms timing should be made from this
+table.</p>
+<p>The table contains 74 recording files. The observed file/trial
+pattern suggests a 75-file layout (15 participants with five test files
+each), with six rows per file; however, the repository does not include
+a source-level inclusion/exclusion manifest to confirm that intended
+design. Participant M_19 contributes 24 rows where the apparent
+five-file pattern would imply 30. One six-trial block is therefore
+unaccounted for in the supplied table. Its absence must not be treated
+as a documented exclusion until the original manifest or source files
+establish the reason.</p>
+<h2 id="event-and-label-provenance">Event and label provenance</h2>
+<p>The official bigP3BCI dictionary is unambiguous on a critical
+distinction: <code>StimulusType</code> is a binary indicator of whether
+a stimulus event is a target or non-target; it is not the identity of
+the target character. The target-character index is represented by
+<code>CurrentTarget</code> during Phase 2, while
+<code>SelectedTarget</code> represents the predicted selection during
+Phase 3 <span class="citation-links">(<a href="https://doi.org/10.13026/0byy-ry86" target="_blank" rel="noopener">Mainsah et al., 2025</a>)</span>. A
+label-construction rule that treats <code>StimulusType</code> as a
+character identifier is therefore unsupported by the dictionary.</p>
+<p>The historical NFOT extractor in the repository also requires review.
+Code inspection shows that it pairs feedback onsets and selection runs
+by their array order, identifies stimulus onsets without phase gating,
+and obtains the target from non-zero <code>CurrentTarget</code> values
+in a time window before feedback. An earlier NFOT audit reported that
+the inspected <code>CurrentTarget</code> values were all zero. Without
+the source recordings or complete event exports, it is not possible to
+determine whether that observation reflects the source data, conversion,
+or channel mapping. The guarded replacement extractor is not a validated
+re-extraction: before use, its event pairing, phase segmentation,
+timestamp conversion, and source-row/time-base handling must be checked
+against real source files. In particular, a row index must not be
+treated as elapsed seconds unless it is converted using a verified
+sampling rate or an authoritative time column.</p>
+<p>The following source-level materials are absent from the audited NFOT
+repository state: raw EDF files, complete trusted event-stream exports
+for every included recording, converter version and settings, an exact
+inclusion/exclusion manifest, and the original inferential-analysis
+outputs and held-out predictions. The source dataset itself is public on
+PhysioNet, but the NFOT extraction provenance needed to reproduce this
+particular table is incomplete.</p>
+<h2 id="software-timing-prototype">Software timing prototype</h2>
+<p>A separate software prototype contains 12 observations, four in each
+of three assigned software-delay conditions (0.25, 1.00, and 2.00 s).
+Its timestamps are software-command proxies. The prototype does not
+measure EEG activity and does not independently measure physical display
+onset. It is evidence only of a small software workflow demonstration,
+not of a neural, behavioural, or learning effect.</p>
+<h1 id="statistical-audit-of-the-supplied-table">Statistical Audit of
+the Supplied Table</h1>
+<h2 id="within-participant-association">Within-participant
+association</h2>
+<p>Trials are repeated observations nested within participants. A
+trial-level analysis that treats all 444 observations as independent
+will generally understate uncertainty when within-participant dependence
+is present. A separate exploratory audit therefore decomposed WBG into
+within- and between-participant components.</p>
+<p>For the within-participant component, the audit fitted the
+linear-probability specification <span
+class="math display">\[Y_{ij}=\alpha+b_W(L_{ij}-\bar
+L_i)+\varepsilon_{ij},
+    \label{eq:within}\]</span> using ordinary least squares with a
+participant-clustered CR1 covariance estimator and <span
+class="math inline">\(G-1=14\)</span> reference degrees of freedom. This
+is not the previously reported coefficient, whose exact model
+specification is unavailable, and it is not a confirmatory model. The
+estimated within-participant slope was <span
+class="math display">\[\widehat b_W=-0.0163,\quad
+    \mathrm{SE}_{\mathrm{CR1}}=0.0101,\quad
+    t(14)=-1.62,\quad p=0.127,\]</span> with an exploratory 95%
+confidence interval of <span
+class="math inline">\([-0.0380,\,0.0053]\)</span>. The interval includes
+zero. On the linear-probability scale, the point estimate corresponds to
+approximately 1.63 percentage points lower stored outcome probability
+per additional second of within-participant WBG, but the uncertainty is
+compatible with both no association and a negative association. The
+model includes no trial-order, flash-count, session-quality, or
+task-difficulty covariates and must be interpreted as exploratory. The
+reported interval is not the historical <span
+class="math inline">\(\beta\)</span> estimate.</p>
+<h2 id="between-participant-association">Between-participant
+association</h2>
+<p>An unadjusted regression of participant-level accuracy on each
+participant’s mean WBG produced a slope of <span
+class="math inline">\(-0.0480\)</span> per second, Pearson <span
+class="math inline">\(r=-0.759\)</span>, and an unadjusted exploratory
+<span class="math inline">\(p=0.001\)</span> across 15 participants.
+This is a between-participant, cross-sectional association. It may
+reflect participant-level differences in speed, signal quality,
+engagement, fatigue, task performance, or other unmeasured factors. It
+is not evidence that changing feedback timing within a participant would
+change that participant’s performance. With only 15 participants, the
+estimate is fragile and should not be interpreted as a stable population
+effect.</p>
+<h2 id="exploratory-leave-one-participant-out-checks">Exploratory
+leave-one-participant-out checks</h2>
+<p>The audit found a negative within-person slope in 15 of 15
+leave-one-participant-out recalculations. This is a sign-stability check
+on the fitted slope, not a predictive validation result and not a
+reproduction of the earlier historical LOSO analysis. A stable sign
+across these recalculations does not override the clustered confidence
+interval that includes zero.</p>
+<p>A separate prediction exercise compared a baseline model using
+participant-centred WBG with an augmented model adding the variance of
+up to five preceding WBG values within a recording. Both models used the
+same complete-case subset (296 rows; 148 rows were omitted because fewer
+than two preceding observations were available to calculate the rolling
+variance) and leave-one-participant-out folds. The audit used 2,000
+participant-cluster bootstrap replicates with seed 20261103. The pooled
+out-of-fold AUC was 0.4142 for the baseline and 0.4007 for the augmented
+model. Mean per-fold AUC was 0.5617 and 0.5424, respectively, across 13
+evaluable folds. The participant-cluster bootstrap mean AUC difference
+(augmented minus baseline) was <span
+class="math inline">\(-0.0143\)</span>, with a 95% percentile interval
+of <span class="math inline">\([-0.0363,\,0.0045]\)</span>.</p>
+<p>These figures are exploratory and unstable: the per-fold AUCs ranged
+from 0.111 to 1.000, and two folds could not be evaluated because one
+class was absent. Further, the feature-centering procedure used the
+held-out participant’s full feature sequence to calculate that
+participant’s mean. That is a transductive operation and is not an
+online prediction protocol for a previously unseen participant without a
+separate, prespecified calibration phase. The pooled AUC is also
+sensitive to between-participant base-rate differences. This exercise
+does not establish generalizable predictive value and does not provide
+evidence that the variance feature improves prediction.</p>
+<h2 id="historical-inferential-results">Historical inferential
+results</h2>
+<p>Earlier NFOT work reported a within-participant coefficient of
+approximately <span class="math inline">\(\beta=-0.111\)</span> with
+<span class="math inline">\(p=0.030\)</span>, negative LOSO slopes in
+all 15 reported participant folds, and an AUC increase from 0.656 to
+0.731 with a reported 95% interval of <span
+class="math inline">\([0.021,0.131]\)</span>. These values are preserved
+as historical reported results. They are not independently reproduced by
+the current audit, and they are not refuted by the different exploratory
+analyses above. The original model specification, source-level labels,
+complete input data, per-fold predictions, and uncertainty procedure are
+not sufficiently available in the audited repository to reconstruct
+those analyses. The historical values must not be presented as
+independently confirmed findings.</p>
+<div class="center">
+<p><span id="tab:evidence" label="tab:evidence"></span></p>
+<div class="tabularx">
+<p>@&gt;</p>
+<p>p<span>0.30</span>YY@</p>
+<p>Claim or result &amp; Status &amp; Interpretation permitted
+here<br />
+Operational equation <span
+class="math inline">\(L=t_{\mathrm{fb}}-t_0\)</span> &amp; Defined &amp;
+A candidate protocol-dependent interval; source event mapping remains to
+be verified.<br />
+444 rows, 15 participants, 74 files &amp; Recomputed from derived table
+&amp; Describes the supplied artifact only.<br />
+368/444 stored correct labels &amp; Recomputed from derived table &amp;
+Arithmetic over labels; label validity is unresolved.<br />
+Mean 7.060 s; SD 3.321 s &amp; Recomputed from derived table &amp;
+Descriptive statistics of stored values.<br />
+<span class="math inline">\(L_s=t_{\mathrm{fb},s}-t_{0,s}\)</span> in
+444/444 rows &amp; Recomputed &amp; Internal arithmetic consistency, not
+source validity.<br />
+Historical <span class="math inline">\(\beta\)</span>, <span
+class="math inline">\(p\)</span>, LOSO, and AUC claims &amp; Reported;
+not reproduced &amp; Preserve as historical claims, not verified
+evidence.<br />
+Exploratory clustered within-person slope &amp; Recomputed from derived
+table &amp; Small estimate; 95% interval includes zero.<br />
+Between-person association &amp; Recomputed from derived table &amp;
+Unadjusted and confounded; not a within-person or causal effect.<br />
+Exploratory AUC comparison &amp; Recomputed from derived table &amp; No
+incremental gain demonstrated; unstable and transductive.<br />
+Causal effect of randomized feedback delay &amp; Hypothesis &amp;
+Requires prospective randomization and a downstream outcome.<br />
+Neural or synaptic mechanism &amp; Hypothesis &amp; Not established by
+the present data.<br />
+</p>
+</div>
+</div>
+<h1 id="statistical-framework-for-further-evaluation">Statistical
+Framework for Further Evaluation</h1>
+<h2 id="within--and-between-participant-decomposition">Within- and
+between-participant decomposition</h2>
+<p>A future observational analysis should estimate within-participant
+and between-participant relationships separately. A candidate
+mixed-effects logistic model is <span
+class="math display">\[\begin{aligned}
+\operatorname{logit}\Pr(Y_{ij}=1)={}&amp;\alpha
++\beta_W(L_{ij}-\bar L_i)
++\beta_B\bar L_i\\
+&amp;+\bm{\gamma}^{\mathsf T}\bm{X}_{ij}
++u_i+v_{is},
+\end{aligned}
+\label{eq:glmm}\]</span> where <span
+class="math inline">\(Y_{ij}\)</span> is the validated binary outcome
+for trial <span class="math inline">\(j\)</span> of participant <span
+class="math inline">\(i\)</span>, <span class="math inline">\(\bar
+L_i\)</span> is the participant-specific mean, <span
+class="math inline">\(\bm{X}_{ij}\)</span> contains prespecified
+trial-level covariates, <span class="math inline">\(u_i\)</span> is a
+participant-level random intercept, and <span
+class="math inline">\(v_{is}\)</span> is a recording/session effect
+where supported by the sampling design. The within-participant
+coefficient <span class="math inline">\(\beta_W\)</span> and
+between-participant coefficient <span
+class="math inline">\(\beta_B\)</span> answer different questions and
+must not be conflated. Mixed-effects modelling is a candidate approach
+for clustered data, not a model fitted or validated in the present
+manuscript <span class="citation-links">(<a href="https://doi.org/10.18637/jss.v067.i01" target="_blank" rel="noopener">Bates et al., 2015</a>)</span>.</p>
+<p>The source-level reconstruction should establish the outcome and
+timing variables before such a model is fit. Covariates should be
+selected from a defensible causal and measurement rationale, not chosen
+by searching for a statistically favourable coefficient. The number of
+participants, not the number of trials alone, limits the precision of
+between-person inference.</p>
+<h2 id="predictive-validation">Predictive validation</h2>
+<p>A predictive evaluation should compare a prespecified baseline model
+with models adding WBG and, if justified, a small number of
+distributional features. Every model must be evaluated on identical
+held-out units and rows. Scaling, imputation, feature selection,
+threshold choice, and hyperparameter tuning must occur within training
+data. If generalization to new participants is the intended use, splits
+must group all observations from a participant together. If the intended
+use is online prediction for an existing participant, a time-ordered
+design must ensure that no future trials contribute to a feature used to
+predict an earlier outcome.</p>
+<p>The evaluation should report uncertainty at the participant level and
+include discrimination, calibration, and proper scoring measures where
+feasible. AUC alone is insufficient. Paired model comparisons must use
+the same held-out participants and predictions. With 15 participants,
+grouped-validation estimates will be unstable; the present table is
+insufficient for a strong claim of generalizable predictive performance.
+Grouped splitting methods such as GroupKFold can prevent participant
+overlap across folds, but they do not by themselves solve small-sample
+uncertainty or feature-availability problems <span class="citation-links">(<a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html" target="_blank" rel="noopener">Scikit-learn GroupKFold documentation</a>)</span>.</p>
+<h2 id="distributional-features">Distributional features</h2>
+<p>A variance, standard deviation, interquartile range, tail quantile,
+or rolling-window summary should be treated as a distinct feature with a
+prespecified definition and analysis unit. A feature computed across
+trials for one participant has a participant-level independent sample
+size, not a trial-level sample size. Multiple candidate features and cut
+points create multiplicity and researcher degrees of freedom. One
+primary feature and comparison should therefore be fixed before
+confirmatory analysis; all other summaries should be marked
+exploratory.</p>
+<p>No monotonic relationship between lower WBG variability and better
+outcomes is assumed. Two systems with equal mean WBG but different
+variance provide a testable comparison, not an established direction of
+effect.</p>
+<h1 id="prospective-causal-validation">Prospective Causal
+Validation</h1>
+<h2 id="design-principle">Design principle</h2>
+<p>A causal experiment should assign feedback timing independently of
+the response whose correctness is being evaluated. If the delay is
+randomized after the participant submits a response, the assignment
+cannot change the correctness of that completed response. The primary
+endpoint must therefore be downstream, such as accuracy over a
+subsequent prespecified block or performance on a later eligible
+trial.</p>
+<h2 id="randomized-post-selection-delay">Randomized post-selection
+delay</h2>
+<p>A candidate protocol has the following sequence:</p>
+<ol>
+<li><p>Present the task stimulus and acquire the participant’s
+response.</p></li>
+<li><p>Record a verified response-selection/commit event.</p></li>
+<li><p>Randomly assign the post-selection feedback-delay condition after
+the response is committed.</p></li>
+<li><p>Present feedback according to the assigned condition and measure
+achieved timing independently.</p></li>
+<li><p>Measure the prespecified subsequent outcome.</p></li>
+</ol>
+<p>Let <span class="math inline">\(Z_{ij}\)</span> denote the assigned
+delay condition after trial <span class="math inline">\(j\)</span> for
+participant <span class="math inline">\(i\)</span>, and let <span
+class="math inline">\(Y_{i,j+1}\)</span> be a prespecified subsequent
+outcome. For two assigned conditions <span
+class="math inline">\(z_a\)</span> and <span
+class="math inline">\(z_b\)</span>, the intention-to-treat estimand is
+<span class="math display">\[\Delta_{\mathrm{ITT}}
+=\mathbb{E}[Y_{i,j+1}\mid Z_{ij}=z_a]
+-\mathbb{E}[Y_{i,j+1}\mid Z_{ij}=z_b].
+\label{eq:itt}\]</span> The precise outcome, randomization unit,
+conditions, analysis population, and time horizon must be specified
+before confirmatory data collection. If assignments occur repeatedly
+within participants, the design and analysis must account for carryover,
+trial order, period effects, and within-participant dependence. A
+block-randomized design may be preferable if trial-level switching
+creates substantial carryover, but the choice must be fixed in
+advance.</p>
+<p>The primary causal analysis should preserve randomized assignment.
+Achieved timing is a manipulation check; replacing assigned condition
+with achieved delay as though it were randomized can introduce bias when
+deviations relate to technical or participant characteristics. Actual
+display onset should be measured independently if the intervention is
+defined in terms of what the participant sees.</p>
+<h2 id="separating-mean-delay-and-variability">Separating mean delay and
+variability</h2>
+<p>If temporal variability is tested independently of mean delay,
+conditions should be engineered to have matched expected means and
+prespecified differences in variability. The analysis should distinguish
+assigned mean, assigned variability, and their interaction. The primary
+dispersion metric and randomization schedule should be fixed before
+outcome analysis. No direction is assumed: lower variance may help,
+harm, or have no effect depending on task and system.</p>
+<h2 id="protocol-requirements">Protocol requirements</h2>
+<p>Before enrollment, the protocol should specify the participant
+population, task, event and clock definitions, randomization unit and
+schedule, primary downstream outcome, estimand, sample-size
+justification, stopping rules, missing-data procedure, technical-failure
+criteria, physical timing measurement, and analysis code. A sample-size
+calculation should be based on the locked design and a range of
+plausible effects rather than on the unverified historical coefficient.
+The protocol described here is a proposal; it has not been conducted,
+approved, or preregistered.</p>
+<p>A null or opposite result is informative. A sufficiently precise null
+result would weaken the specific causal hypothesis under test. A
+non-null result would support only the assigned-delay effect on the
+prespecified outcome in the studied conditions; it would not establish a
+neural mechanism or validate every NFOT claim.</p>
+<h1 id="alternative-explanations-and-falsification-criteria">Alternative
+Explanations and Falsification Criteria</h1>
+<p>Observed WBG may vary with task difficulty, flash count, trial order,
+participant fatigue, practice, session quality, signal quality,
+processing load, communication, display behaviour, or event-extraction
+choices. A relationship with performance may therefore reflect factors
+other than a direct timing effect. Sensitivity analyses should examine
+alternative defensible event-pairing rules, exclusion of ambiguous event
+sequences, target-label decisions, influential participants/files,
+trial-order effects, and nonlinear timing relationships.</p>
+<p>NFOT should be narrowed or rejected at the level where evidence
+fails:</p>
+<ol>
+<li><p><strong>Measurement failure:</strong> if stimulus and feedback
+events cannot be reconstructed reliably, WBG is not a valid measurement
+for that dataset.</p></li>
+<li><p><strong>Label failure:</strong> if target and selection semantics
+cannot be verified, correctness analyses cannot support performance
+claims.</p></li>
+<li><p><strong>Associational failure:</strong> if the association
+disappears after source-level reconstruction and defensible sensitivity
+analyses, the corresponding association claim should be withdrawn or
+narrowed.</p></li>
+<li><p><strong>Predictive failure:</strong> if WBG does not improve
+leakage-resistant out-of-sample prediction over an appropriate baseline,
+its predictive contribution is unsupported.</p></li>
+<li><p><strong>Causal failure:</strong> if a sufficiently precise
+randomized experiment finds no meaningful downstream effect, the tested
+causal hypothesis is weakened.</p></li>
+<li><p><strong>Mechanistic failure:</strong> if direct physiological or
+computational evidence does not support the proposed process, that
+mechanistic interpretation should not be retained.</p></li>
+</ol>
+<p>Failure of a strong claim does not automatically invalidate weaker
+uses. WBG might remain a descriptive instrumentation variable even if it
+does not predict an outcome or produce a causal effect. NFOT should be
+stated at the strongest evidential level that survives testing.</p>
+<h1 id="limitations">Limitations</h1>
+<p>The primary limitation is that the analysis begins from a derived
+table rather than a fresh extraction from the complete source event
+streams. Internal arithmetic consistency does not verify timestamp
+units, phase segmentation, event correspondence, target semantics, or
+trial linkage. The raw EDF files are distributed through the cited
+public dataset, but the NFOT repository snapshot does not contain the
+source inputs, converter settings, original inclusion manifest, or
+complete analysis outputs needed to reproduce this particular
+derivation.</p>
+<p>The table contains 444 trials from 15 participants and 74 ADdiff
+files. One six-trial recording block is unaccounted for, and no
+inclusion/exclusion manifest explains it. All stored timing values lie
+on a 125-ms grid. The target-label construction remains unresolved,
+particularly the relationship between <code>CurrentTarget</code>,
+<code>SelectedTarget</code>, and the historical extracted fields. No
+cross-paradigm CB data are present in the audited table.</p>
+<p>The new participant-clustered statistical results are exploratory,
+based on a small number of participants, and do not include all relevant
+task covariates. The exploratory prediction analysis is unstable and
+uses a held-out participant’s full feature series for centering; it is
+not prospective prediction for a new participant. The earlier reported
+coefficient, LOSO, and AUC values are not independently reproduced. No
+randomized feedback-delay experiment has been conducted, and no direct
+neural measurement establishes that WBG corresponds to an eligibility
+trace.</p>
+<p>Accordingly, this paper does not establish a universal optimal
+feedback delay, a general optimization law, a clinical or educational
+benefit, or a biological mechanism.</p>
+<h1 id="ethics-and-data-governance">Ethics and Data Governance</h1>
+<p>This manuscript reports secondary analysis of a previously released
+dataset and a review of repository artifacts; no new participant
+recruitment or intervention is reported. The source dataset and its
+documentation should be cited and used in accordance with the applicable
+PhysioNet terms. Any prospective human-participant study must receive
+the appropriate institutional and ethics review before recruitment or
+data collection. Where participants are minors, age-appropriate consent
+and assent procedures and additional safeguards are required.</p>
+<p>Data minimization, secure storage, access control, and explicit
+documentation of data transformations should be applied to any future
+source-level reconstruction. Synthetic software tests can establish that
+code behaves as expected on controlled inputs; they do not establish
+that the code has interpreted a real dataset correctly. Software tests
+should therefore be reported separately from source-data validation and
+scientific replication.</p>
+<h1 id="conclusion">Conclusion</h1>
+<p>NFOT proposes the Write-Back Gap as a protocol-defined temporal
+interval in closed-loop systems. For the bigP3BCI context considered
+here, the candidate specification is the first verified
+<code>StimulusBegin</code> rising edge during Phase 2 to the
+corresponding <code>DisplayResult</code> rising edge during Phase 3.
+This is a measurement specification, not yet a verified reconstruction
+of the available derived table.</p>
+<p>The supplied table contains 444 rows from 15 participant identifiers
+and 74 ADdiff files. Its stored outcome is 368/444 correct, and its
+stored WBG has a mean of 7.060 s and sample standard deviation of 3.321
+s. All 444 records satisfy the stored timestamp arithmetic identity.
+These facts describe the table, but the 125-ms timestamp grid, missing
+six-trial block, incomplete provenance, and unresolved target labels
+limit their interpretation.</p>
+<p>Earlier NFOT analyses reported a negative coefficient, negative LOSO
+slopes, and an AUC improvement. Those values remain historical reported
+findings; they are neither independently reproduced nor disproved by the
+current audit. A separate exploratory participant-clustered analysis
+found a within-person estimate whose confidence interval included zero,
+while a stronger between-person association remained vulnerable to
+confounding. A separate exploratory prediction comparison did not show
+an incremental benefit from the tested prior-variance feature.</p>
+<p>The decisive next steps are to reconstruct the source events and
+labels from authoritative recordings or trusted event exports, publish a
+complete inclusion/exclusion manifest, resolve timestamp units and the
+missing recording block, and independently reproduce or formally
+downgrade the historical inferential results. Causal claims require a
+prospective randomized post-selection delay experiment with a downstream
+outcome. Until those steps are completed, NFOT is best described as a
+candidate measurement and validation framework, not an established
+biological mechanism or optimization law.</p>
+<h1 class="unnumbered" id="data-and-code-availability">Data and Code
+Availability</h1>
+<p>The NFOT repository is available at: <a
+href="https://github.com/Noggin-Labs/Neural-Feedback-Optimization-Theory"
+class="uri">https://github.com/Noggin-Labs/Neural-Feedback-Optimization-Theory</a></p>
+<p>The derived trial table audited in this manuscript is located at in
+that repository. Its SHA-256 digest is reported in Section 5. The source
+bigP3BCI dataset (version 1.0.0) is available through PhysioNet at <a
+href="https://doi.org/10.13026/0byy-ry86"
+class="uri">https://doi.org/10.13026/0byy-ry86</a>. The NFOT repository
+snapshot does not provide the exact source-file inclusion manifest,
+converter metadata, or complete historical model outputs required to
+reproduce the table’s extraction and the historical inferential results.
+Availability of the derived table and code must not be represented as
+full source-level reproducibility.</p>
+<h1 class="unnumbered" id="funding">Funding</h1>
+<p>The author reports no external funding for this work.</p>
+<h1 class="unnumbered" id="competing-interests">Competing Interests</h1>
+<p>The author declares no competing interests.</p>
+<div class="thebibliography">
+<p><span>99</span></p>
+<p>Mainsah, B., Fleeting, C., Balmat, T., Sellers, E., and Collins, L.
+(2025). <em>bigP3BCI: An Open, Diverse and Machine Learning Ready
+P300-based Brain-Computer Interface Dataset</em> (version 1.0.0).
+PhysioNet. <a href="https://doi.org/10.13026/0byy-ry86"
+class="uri">https://doi.org/10.13026/0byy-ry86</a>.</p>
+<p>Arvaneh, M., Ward, T. E., and Robertson, I. H. (2015). Effects of
+feedback latency on P300-based brain-computer interface. In
+<em>Proceedings of the 37th Annual International Conference of the IEEE
+Engineering in Medicine and Biology Society (EMBC)</em>, pp. 2315–2318.
+<a href="https://doi.org/10.1109/EMBC.2015.7318856"
+class="uri">https://doi.org/10.1109/EMBC.2015.7318856</a>.</p>
+<p>Darvishi, S., Ridding, M. C., Hordacre, B., Abbott, D., and Baumert,
+M. (2017). Investigating the impact of feedback update interval on the
+efficacy of restorative brain-computer interfaces. <em>Royal Society
+Open Science</em>, 4(8), 170660. <a
+href="https://doi.org/10.1098/rsos.170660"
+class="uri">https://doi.org/10.1098/rsos.170660</a>.</p>
+<p>He, K., Huertas, M., Hong, S. Z., Tie, X., Hell, J. W., Shouval, H.,
+and Kirkwood, A. (2015). Distinct eligibility traces for LTP and LTD in
+cortical synapses. <em>Neuron</em>, 88(3), 528–538. <a
+href="https://doi.org/10.1016/j.neuron.2015.09.037"
+class="uri">https://doi.org/10.1016/j.neuron.2015.09.037</a>.</p>
+<p>Izhikevich, E. M. (2007). Solving the distal reward problem through
+linkage of STDP and dopamine signaling. <em>Cerebral Cortex</em>,
+17(10), 2443–2452. <a href="https://doi.org/10.1093/cercor/bhl152"
+class="uri">https://doi.org/10.1093/cercor/bhl152</a>.</p>
+<p>Shindou, T., Shindou, M., Watanabe, S., and Wickens, J. (2019). A
+silent eligibility trace enables dopamine-dependent synaptic plasticity
+for reinforcement learning in the mouse striatum. <em>European Journal
+of Neuroscience</em>, 49(5), 726–736. <a
+href="https://doi.org/10.1111/ejn.13921"
+class="uri">https://doi.org/10.1111/ejn.13921</a>.</p>
+<p>Garaizar, P., Vadillo, M. A., López-de-Ipiña, D., and Matute, H.
+(2014). Measuring software timing errors in the presentation of visual
+stimuli in cognitive neuroscience experiments. <em>PLOS ONE</em>, 9(1),
+e85108. <a href="https://doi.org/10.1371/journal.pone.0085108"
+class="uri">https://doi.org/10.1371/journal.pone.0085108</a>.</p>
+<p>Bridges, D., Pitiot, A., MacAskill, M. R., and Peirce, J. W. (2020).
+The timing mega-study: Comparing a range of experiment generators, both
+lab-based and online. <em>PeerJ</em>, 8, e9414. <a
+href="https://doi.org/10.7717/peerj.9414"
+class="uri">https://doi.org/10.7717/peerj.9414</a>.</p>
+<p>Bates, D., Mächler, M., Bolker, B., and Walker, S. (2015). Fitting
+linear mixed-effects models using lme4. <em>Journal of Statistical
+Software</em>, 67(1), 1–48. <a
+href="https://doi.org/10.18637/jss.v067.i01"
+class="uri">https://doi.org/10.18637/jss.v067.i01</a>.</p>
+<p>Scikit-learn developers. <em>GroupKFold documentation</em>. <a
+href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html"
+class="uri">https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html</a>.</p>
+</div>
+
+<footer class="paper-footer"><div><span class="footer-kicker">END OF MANUSCRIPT</span><p>NFOT remains a candidate temporal measurement and validation framework. The paper does not establish an optimization law, causal effect, or biological mechanism.</p></div><a href="#top">Back to the beginning ↑</a></footer>
+</main></div>
+<script>
+(()=>{
+ const rail=document.getElementById('readingRail');
+ const railLabel=rail.querySelector('.rail-label');
+ railLabel.innerHTML='IN THIS PAPER <button id="tocToggle" aria-expanded="false" style="float:right;border:0;background:none;color:var(--accent);cursor:pointer;font:inherit">＋</button>';
+ document.getElementById('tocToggle').addEventListener('click',e=>{const open=rail.classList.toggle('open');e.currentTarget.textContent=open?'−':'＋';e.currentTarget.setAttribute('aria-expanded',String(open));});
+ const panel=document.getElementById('abstractPanel'), toggle=document.getElementById('abstractToggle');
+ toggle.addEventListener('click',()=>{const collapsed=panel.classList.toggle('collapsed');toggle.setAttribute('aria-expanded',String(!collapsed));toggle.innerHTML=collapsed?'Expand abstract <span>＋</span>':'Collapse abstract <span>−</span>';});
+ const t0=document.getElementById('t0Slider'),tfb=document.getElementById('tfbSlider');
+ const fmt=n=>Number(n).toFixed(2);
+ function update(){const a=Number(t0.value),b=Number(tfb.value),gap=b-a;document.getElementById('t0Out').textContent=fmt(a)+' s';document.getElementById('tfbOut').textContent=fmt(b)+' s';document.getElementById('gapValue').textContent=fmt(gap);document.getElementById('startMarker').style.left=(a/15*100)+'%';document.getElementById('endMarker').style.left=(b/15*100)+'%';document.getElementById('timelineCaption').textContent='t₀ '+fmt(a)+' s → t₍fb₎ '+fmt(b)+' s';document.getElementById('gapStatus').textContent=gap>0?'A positive interval: the feedback marker follows the stimulus marker.':gap===0?'The markers coincide; the calculated interval is zero.':'The feedback marker precedes the stimulus marker. This ordering would need investigation against the protocol.';}
+ t0.addEventListener('input',update);tfb.addEventListener('input',update);update();
+ const fill=document.getElementById('progressFill');function progress(){const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;fill.style.width=(max>0?d.scrollTop/max*100:0)+'%';}window.addEventListener('scroll',progress,{passive:true});progress();
+ const links=[...document.querySelectorAll('#TOC a[href^="#"]')];const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}})},{rootMargin:'-12% 0px -75% 0px'});sections.forEach(s=>io.observe(s));}
+ document.querySelectorAll('#TOC a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=760){rail.classList.remove('open');const b=document.getElementById('tocToggle');b.textContent='＋';b.setAttribute('aria-expanded','false');}}));
+})();
+</script></body></html>
